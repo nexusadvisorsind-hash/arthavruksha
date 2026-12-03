@@ -5,7 +5,7 @@ import { PRIVACY_CONTACT, PRIVACY_NOTICE_VERSION, RETENTION_MONTHS } from "@/lib
 export const metadata = pageMeta({
   title: "Privacy Policy | Assetzpro Services",
   description:
-    "What personal data Assetzpro Services collects through the website and WhatsApp, why, how long it is kept, your rights, and how to complain, under the DPDP Act, 2023.",
+    "How Assetzpro Services collects, uses and keeps your data from the website and WhatsApp, your rights, and how to make a complaint.",
   path: "/privacy-policy",
 });
 

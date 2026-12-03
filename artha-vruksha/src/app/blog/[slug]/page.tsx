@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { blogPosts, getPostBySlug } from "@/lib/blog-posts";
 import { pageMeta, isoDate, SITE_URL, breadcrumbLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
+import { FaqSection } from "@/components/seo/faq-section";
+import { BLOG_FAQS } from "@/lib/blog-faqs";
 import { ArrowRight, ArrowLeft, Clock, Calendar } from "lucide-react";
 
 const categoryColors: Record<string, string> = {
@@ -66,6 +68,7 @@ export default async function BlogPost({ params }: BlogPostParams) {
 
   const others = blogPosts.filter((p) => p.slug !== post.slug);
   const related = [...others.filter((p) => p.category === post.category), ...others.filter((p) => p.category !== post.category)].slice(0, 2);
+  const faqs = BLOG_FAQS[post.slug];
   const wordCount = post.sections.reduce((n, sec) => n + sec.body.join(" ").split(/\s+/).length, 0);
 
   const articleJsonLd = {
@@ -174,6 +177,8 @@ export default async function BlogPost({ params }: BlogPostParams) {
         </div>
         </div>
       </article>
+
+      {faqs && <FaqSection faqs={faqs} heading="Common questions about this topic" />}
 
       {related.length > 0 && (
         <section className="py-16 bg-surface border-t border-border">

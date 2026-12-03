@@ -5,6 +5,7 @@ import { ShortAnswer } from "@/components/seo/short-answer";
 import { FaqSection } from "@/components/seo/faq-section";
 import { OfficialSources } from "@/components/seo/official-sources";
 import { RelatedGuides } from "@/components/seo/related-guides";
+import { TopicGuides } from "@/components/seo/topic-guides";
 import { breadcrumbLd, webPageLd, formatDate, PAGE_DATES, SITE_URL } from "@/lib/seo";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,7 @@ import { ScrollTimeline } from "@/components/scroll-timeline";
 
 export const metadata = pageMeta({
   title: 'Property Dealer in Pune and Ahmedabad: Flats, Shops, Offices',
-  description: 'MahaRERA and GujRERA registered real estate agents. Flats, shops, offices and commercial space for rent, lease, buy and sell in Pune, Ahmedabad, GIFT City and Dholera.',
+  description: 'MahaRERA and GujRERA registered agents for flats, shops, offices and commercial space on rent, lease or sale in Pune, Ahmedabad, GIFT City and Dholera.',
   path: '/real-estate',
 });
 
@@ -301,6 +302,7 @@ export default function RealEstate() {
       <OfficialSources keys={["maharera", "gujrera", "rbi"]} />
 
       <RelatedGuides items={related} />
+      <TopicGuides category="Real Estate" heading="All property guides" />
 
       <section className="py-16 md:py-20 hero-re text-primary-foreground">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-[1.2fr_1fr] gap-8 items-center">

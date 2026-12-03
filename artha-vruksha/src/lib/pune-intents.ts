@@ -368,6 +368,66 @@ const GENERIC: Record<TypeSlug, { q: string; a: string }[]> = {
 };
 
 
+/** Area-specific points for the checklist, drawn from what each area page already says. Keyed by area, then property type. */
+const WATCH: Partial<Record<PuneAreaSlug, Record<Base, string[]>>> = {
+  amanora: {
+    flat: [
+      "Towers differ more from each other than Amanora differs from the next area, so name your budget and floor first and view three or four matching towers, not the whole township.",
+      "Ask which tower you are being shown and compare its floor, facing, building age and parking with another tower on the same visit.",
+    ],
+    office: [
+      "Amanora is mainly residential, so confirm the unit is approved for office use and compare it with space in Magarpatta City and Hadapsar before you decide.",
+      "Ask whether the unit is inside the township, on a main road or in a nearby commercial building, because access for staff and clients differs.",
+    ],
+    shop: [
+      "Visit at your trading hours to see whether a lane inside the campus, a main road or a quiet lane suits your business.",
+      "Look at which businesses already trade in the same lane, so that your shop does not compete with a neighbour selling the same thing.",
+    ],
+  },
+  magarpatta: {
+    flat: [
+      "Each society inside Magarpatta City has its own age, size and tenant rules, so compare societies before you compare rents.",
+      "If you work in Cybercity, test the route from the society to your office at your usual hour instead of trusting the map distance.",
+    ],
+    office: [
+      "Offices are normally taken in commercial buildings such as Cybercity and Destination Centre. A flat in a society usually cannot be used as an office, so confirm the approved use in writing.",
+      "Ask about access hours, parking and internet options in the building before you sign.",
+    ],
+    shop: [
+      "Ask the society or building about rules on signage, trading hours and the kind of business allowed before you pay a deposit.",
+      "Footfall follows the daily routine of residents and office staff, so visit at lunchtime and in the evening.",
+    ],
+  },
+  kharadi: {
+    flat: [
+      "Rental demand follows the office workforce, so test the route from the flat to EON IT Park or World Trade Center Pune at peak hour.",
+      "For a new project, compare the MahaRERA registration and the promised possession date with the brochure.",
+    ],
+    office: [
+      "Compare business parks such as EON IT Park and World Trade Center Pune with smaller commercial buildings on access hours, power backup and parking.",
+      "Agree who pays for fit-out and what happens to it when the lease ends.",
+    ],
+    shop: [
+      "Lunchtime and evening footfall matters most near office clusters and residential projects, so visit at both times.",
+      "Check whether GST applies to the rent and who pays maintenance.",
+    ],
+  },
+  hadapsar: {
+    flat: [
+      "Hadapsar mixes older societies, newer projects and township flats, so check the exact building and street, not the area name.",
+      "Traffic on Solapur Road changes the real commute to Magarpatta, Kharadi or the industrial estate, so test it at your usual hour.",
+    ],
+    office: [
+      "Compare buildings along Solapur Road with those near Hadapsar Industrial Estate on access for staff and customers.",
+      "Confirm the approved use of the unit and who pays maintenance before you sign.",
+    ],
+    shop: [
+      "Frontage and visibility from the road decide a Hadapsar shop, so compare similar shops on the same stretch.",
+      "If the shop is already let, ask who the tenant is and what rent is paid.",
+    ],
+  },
+};
+
 /** Intent copy for areas without hand-written text, built from the area page's own content. */
 function deriveCopy(slug: PuneAreaSlug): AreaIntentCopy {
   const a = PUNE_AREAS[slug];
@@ -478,7 +538,7 @@ export function buildIntentPage(area: PuneAreaSlug, slug: IntentSlug) {
     : slug === "shop-for-rent" ? `Shop for Rent in ${a}, Pune: Retail and Showroom`
     : slug === "shop-for-sale" ? `Shop for Sale in ${a}, Pune: Buy Retail Space`
     : isLease ? `Commercial Space for Lease in ${a}, Pune: Office, Shop`
-    : `Commercial Space for Sale in ${a}, Pune: Buy Office or Shop`;
+    : `Commercial Space for Sale in ${a}, Pune: Office, Shop`;
 
   const h1 = `${word.heading} for ${rentSale} in ${a}, Pune`;
   const description = `${word.heading} for ${rentSale} in ${copy.full}, Pune. Share size, budget and ${mode === "rent" ? "date" : "timeline"}, get matching options. MahaRERA registered. By appointment.`;
@@ -499,7 +559,8 @@ export function buildIntentPage(area: PuneAreaSlug, slug: IntentSlug) {
     : mode === "rent" ? spec.rent : spec.sale;
   const faqs: Faq[] = [
     { q: specQ, a: specA },
-    ...GENERIC[t].map((g) => ({ q: g.q.replaceAll("{A}", a), a: g.a })),
+    // One property-type question; the repeated "do I pay" and "can I sell" answers live on the area page and the contact page.
+    ...GENERIC[t].slice(0, 1).map((g) => ({ q: g.q.replaceAll("{A}", a), a: g.a })),
   ];
 
   const local =
@@ -512,8 +573,15 @@ export function buildIntentPage(area: PuneAreaSlug, slug: IntentSlug) {
     title, h1, description, lead, short, heading: `${word.heading} for ${rentSale} in ${copy.full}`,
     local,
     hubs: copy.hubs,
-    checks: { heading: CHECKS[t].heading(a), items: CHECKS[t].items },
-    steps: STEPS[mode],
+    checks: {
+      heading: CHECKS[t].heading(a),
+      // Three points common to the property type, then the points that only apply to this area.
+      items: [
+        ...CHECKS[t].items.slice(0, 3),
+        ...(kind === "commercial" ? [...(WATCH[area]?.office ?? []).slice(0, 1), ...(WATCH[area]?.shop ?? []).slice(0, 1)] : WATCH[area]?.[kind as Base] ?? []),
+      ],
+    },
+    how: `Share the size, budget and ${mode === "rent" ? "start date" : "timeline"} for ${kind === "commercial" ? "commercial space" : `${/^[aeiou]/i.test(word.noun) ? "an" : "a"} ${word.noun}`} in ${copy.full}. Matching options are shortlisted, subject to availability, and visits are by appointment at ${copy.full} or at the property.`,
     faqs,
   };
 }

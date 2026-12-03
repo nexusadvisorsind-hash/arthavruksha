@@ -12,7 +12,7 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { ConsentBanner } from "@/components/consent-banner";
-import { SOCIAL_PROFILES } from "@/lib/seo";
+import { SOCIAL_PROFILES, GOOGLE_PROFILE_URL, GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 
 // Brand: Assetzpro Services. The GitHub repo and Vercel project keep their old names; only the domain and on-page brand changed.
@@ -21,6 +21,14 @@ const siteUrl = "https://assetzpro.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  ...(GOOGLE_SITE_VERIFICATION || BING_SITE_VERIFICATION
+    ? {
+        verification: {
+          ...(GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : {}),
+          ...(BING_SITE_VERIFICATION ? { other: { "msvalidate.01": BING_SITE_VERIFICATION } } : {}),
+        },
+      }
+    : {}),
   title: {
     default: "Assetzpro Services: Property, Mutual Funds, Insurance & Loans",
     template: "%s | Assetzpro Services",
@@ -111,6 +119,14 @@ const organizationJsonLd = {
   areaServed: [
     { "@type": "State", name: "Maharashtra" },
     { "@type": "State", name: "Gujarat" },
+    { "@type": "City", name: "Pune" },
+    { "@type": "City", name: "Ahmedabad" },
+    ...["Amanora Park Town", "Magarpatta", "Hadapsar", "Kharadi", "Mundhwa", "Keshav Nagar", "Viman Nagar", "Koregaon Park", "Kalyani Nagar"].map((name) => ({
+      "@type": "Place",
+      name: `${name}, Pune`,
+    })),
+    { "@type": "Place", name: "GIFT City, Gandhinagar" },
+    { "@type": "Place", name: "Dholera, Gujarat" },
   ],
   address: [
     {
@@ -132,6 +148,9 @@ const organizationJsonLd = {
   ],
   email: "info@assetzpro.com",
   telephone: "+91-9022958266",
+  // Approximate centre of Amanora Park Town, Hadapsar (Pune office). Replace with the exact pin from Google Maps once the profile is live.
+  geo: { "@type": "GeoCoordinates", latitude: 18.5186, longitude: 73.9397 },
+  ...(GOOGLE_PROFILE_URL ? { hasMap: GOOGLE_PROFILE_URL } : {}),
   ...(SOCIAL_PROFILES.length ? { sameAs: SOCIAL_PROFILES } : {}),
   founder: [
     { "@type": "Person", name: "Anup Vatyani", jobTitle: "Founder — Mutual Funds & Regulatory Affairs", telephone: "+91-9537533533" },

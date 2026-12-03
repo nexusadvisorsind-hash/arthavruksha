@@ -7,11 +7,20 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { ShortAnswer } from "@/components/seo/short-answer";
 import { FaqSection } from "@/components/seo/faq-section";
 import { OfficialSources } from "@/components/seo/official-sources";
+import { TopicGuides } from "@/components/seo/topic-guides";
 import { RequirementBar } from "@/components/requirement-bar";
 import { Button } from "@/components/ui/button";
 import { PLACES, PLACE_ORDER, type PlaceSlug } from "@/lib/re-locations";
 import { PUNE_AREA_BY_NAME } from "@/lib/pune-areas";
 import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
+
+/** Guides linked from each place page, so every article is reachable from the page it helps with. */
+const PLACE_GUIDES: Record<PlaceSlug, string[]> = {
+  pune: ["buy-sell-rent-home-east-pune-guide","commercial-property-amanora-magarpatta-guide","hadapsar-kharadi-mundhwa-property-guide","rent-in-kharadi-vs-magarpatta-pune","1-bhk-2-bhk-or-3-bhk-how-to-choose-pune","leave-and-license-agreement-pune-explained","how-to-check-a-property-agent-is-rera-registered"],
+  ahmedabad: ["rent-in-bopal-vs-shela-ahmedabad","renting-a-flat-pune-ahmedabad-checklist","how-to-check-a-property-agent-is-rera-registered","how-to-check-rera-registration-maharashtra-gujarat"],
+  "gift-city": ["office-space-lease-gift-city-checklist","gift-city-funds-what-they-are-where-to-read-more"],
+  dholera: ["dholera-plot-allotment-explained","how-to-check-rera-registration-maharashtra-gujarat"],
+};
 
 type Params = { place: string };
 
@@ -161,6 +170,7 @@ export default async function PlacePage({ params }: { params: Promise<Params> })
 
       <FaqSection faqs={p.faqs} heading={`Property in ${p.name}: common questions`} />
       <OfficialSources keys={p.sources} />
+      <TopicGuides slugs={PLACE_GUIDES[p.slug]} heading={`Guides for ${p.name}`} />
 
       <section className="py-12 bg-background border-t border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

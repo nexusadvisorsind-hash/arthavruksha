@@ -1,6 +1,7 @@
 import { pageMeta, breadcrumbLd, formatDate, PAGE_DATES } from "@/lib/seo";
 import { ShortAnswer } from "@/components/seo/short-answer";
 import { JsonLd } from "@/components/seo/json-ld";
+import { TopicGuides } from "@/components/seo/topic-guides";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -256,6 +257,8 @@ export default function AboutUs() {
           </ul>
         </div>
       </section>
+
+      <TopicGuides category="Personal Finance" heading="Guides on how Assetzpro approaches money" />
 
       <section className="py-16 md:py-20 hero-navy text-primary-foreground">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-[1.2fr_1fr] gap-8 items-center">

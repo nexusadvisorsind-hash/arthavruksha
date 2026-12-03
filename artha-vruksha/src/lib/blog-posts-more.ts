@@ -6,7 +6,8 @@ export const moreBlogPosts: BlogPost[] = [
     slug: "insurance-agent-near-me-how-to-choose-pune-ahmedabad",
     category: "Insurance",
     title: "Insurance Agent Near Me: How to Choose One in Pune or Ahmedabad",
-    excerpt: "Searching for an insurance agent near you? Here is how to check that an agent is registered, what to ask before buying, and what a good conversation covers.",
+    seoTitle: "Insurance Agent Near Me: How to Choose One | Assetzpro",
+    excerpt: "Searching for an insurance agent near you? How to check an agent is registered, what to ask before buying, and what a good conversation covers.",
     readTime: "5 min read",
     date: "November 2026",
     links: [
@@ -29,7 +30,7 @@ export const moreBlogPosts: BlogPost[] = [
     slug: "health-insurance-for-parents-what-to-check",
     category: "Insurance",
     title: "Health Insurance for Parents: What to Check Before You Buy",
-    excerpt: "Buying health insurance for parents is different from buying it for yourself. Here are the checks that matter: waiting periods, co-payment, room rent limits and claims.",
+    excerpt: "Health insurance for parents is different from your own. The checks that matter: waiting periods, co-payment, room rent limits and claim records.",
     readTime: "6 min read",
     date: "November 2026",
     links: [
@@ -72,7 +73,8 @@ export const moreBlogPosts: BlogPost[] = [
     slug: "how-to-improve-cibil-score-before-home-loan",
     category: "Loans",
     title: "How to Improve Your CIBIL Score Before Applying for a Home Loan",
-    excerpt: "A higher credit score helps a lender trust your application. Here is how to check your score, fix mistakes and avoid the habits that pull it down, with realistic timelines.",
+    seoTitle: "Improve Your CIBIL Score Before a Home Loan | Assetzpro",
+    excerpt: "A higher credit score helps a lender trust your application. How to check your score, fix mistakes and avoid habits that pull it down.",
     readTime: "5 min read",
     date: "November 2026",
     links: [
@@ -117,7 +119,8 @@ export const moreBlogPosts: BlogPost[] = [
     slug: "msme-business-loan-documents-eligibility",
     category: "Loans",
     title: "Business Loan for Small Businesses: Documents and Eligibility",
-    excerpt: "Applying for a business or MSME loan? Here are the documents lenders usually ask for and the points they look at, so your application is ready the first time.",
+    seoTitle: "Small Business Loan: Documents, Eligibility | Assetzpro",
+    excerpt: "Applying for a business or MSME loan? The documents lenders usually ask for and what they look at, so your application is ready first time.",
     readTime: "5 min read",
     date: "November 2026",
     links: [
@@ -138,7 +141,7 @@ export const moreBlogPosts: BlogPost[] = [
     slug: "how-to-start-a-sip-step-by-step",
     category: "Mutual Funds",
     title: "How to Start a SIP: Step by Step for Beginners",
-    excerpt: "A SIP lets you invest a fixed amount in a mutual fund every month. Here is how to start one: KYC, choosing a fund for your goal, setting the date and what to watch afterwards.",
+    excerpt: "A SIP invests a fixed amount in a mutual fund every month. How to start one: KYC, choosing a fund for your goal and setting the date.",
     readTime: "5 min read",
     date: "November 2026",
     links: [
@@ -161,7 +164,8 @@ export const moreBlogPosts: BlogPost[] = [
     slug: "elss-tax-saving-funds-explained",
     category: "Mutual Funds",
     title: "ELSS Tax Saving Funds Explained: Lock-in, Risk and Who They Suit",
-    excerpt: "ELSS is a mutual fund that invests mainly in equity and has a lock-in. Here is how it works, what the lock-in means, and the risks to know before you invest.",
+    seoTitle: "ELSS Tax Saving Funds: Lock-in, Risk, Who Fits | Assetzpro",
+    excerpt: "ELSS is an equity mutual fund with a lock-in. How it works, what the lock-in means and the risks to know before you invest.",
     readTime: "5 min read",
     date: "November 2026",
     links: [
@@ -202,6 +206,7 @@ export const moreBlogPosts: BlogPost[] = [
     slug: "how-to-check-a-property-agent-is-rera-registered",
     category: "Real Estate",
     title: "Property Dealer Near Me: How to Check an Agent Is RERA Registered",
+    seoTitle: "Property Dealer Near Me: Check RERA Registration | Assetzpro",
     excerpt: "Before you work with a property dealer in Pune or Ahmedabad, check the agent's registration. Here is how to look it up on MahaRERA or GujRERA, and what else to ask.",
     readTime: "5 min read",
     date: "November 2026",

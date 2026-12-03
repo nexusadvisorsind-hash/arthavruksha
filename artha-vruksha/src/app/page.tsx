@@ -15,8 +15,8 @@ import { PLACES, PLACE_ORDER } from "@/lib/re-locations";
 import { whatsappLink } from "@/lib/contact";
 
 export const metadata = pageMeta({
-  title: 'Property, Mutual Funds, Insurance & Loans in Pune | Assetzpro',
-  description: 'Flats, shops and offices for rent, lease, buy and sell in Pune and Ahmedabad, plus mutual funds, insurance and loans. Registered professionals. Meetings by appointment.',
+  title: 'Property, Mutual Funds, Insurance, Loans in Pune | Assetzpro',
+  description: 'Rent, lease, buy or sell flats, shops and offices in Pune and Ahmedabad, plus mutual funds, insurance and loans. RERA-registered. By appointment.',
   path: '/',
 });
 

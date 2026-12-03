@@ -1,0 +1,106 @@
+ASSETZPRO UPDATE 20  (3 December 2026)
+This zip includes everything from Update 19, so upload it whether or not Update 19 went up.
+Checked: build passes, 91 pages, 0 errors, 0 warnings (scripts/check-seo.mjs).
+
+=====================================================================
+HOW TO UPLOAD (about 10 minutes)
+=====================================================================
+Your repository: nexusadvisorsind-hash / arthavruksha   (branch: main)
+EXACT UPLOAD PAGE:
+   https://github.com/nexusadvisorsind-hash/arthavruksha/upload/main
+
+1. Unzip. You get a folder "artha-vruksha" that contains a folder "src"
+   (plus this text file).
+2. Open the upload page above.
+3. Open the unzipped "artha-vruksha" folder, then drag the folder "src" from
+   INSIDE it into the GitHub page. Drag "src" itself, NOT the outer
+   "artha-vruksha" folder. If you drag the outer folder, the files land in a
+   copy folder like the old "artha-vruksha" folder in your repo and the live
+   site does not change.
+   GitHub keeps the folder structure and replaces files with the same name.
+   4 files are new.
+4. In the message box type: Update 20 SEO and AEO. Click Commit changes.
+   Vercel redeploys on its own in about 2 minutes.
+5. Check: Vercel > Deployments shows a new Production deployment, then open
+   assetzpro.com/blog/home-loan-documents-checklist and look for the heading
+   "Common questions about this topic".
+
+Each file below goes in the folder shown. If you drag the whole "src" folder
+you do not need to do them one by one.
+
+=====================================================================
+PART A. CHANGES DONE BY ME (all inside this zip, nothing for you to write)
+=====================================================================
+A1. Page titles cut to 60 characters or less (12 pages)
+    src/app/page.tsx                  home page title
+    src/lib/pune-intents.ts           4 "commercial space for sale" pages
+    src/lib/blog-posts.ts             blog titles
+    src/lib/blog-posts-more.ts        4 blog titles
+
+A2. Question-and-answer blocks on 18 blog posts, with FAQ markup
+    NEW  src/lib/blog-faqs.ts         the questions and answers (edit here)
+    src/app/blog/[slug]/page.tsx      shows them and adds FAQPage schema
+    Answers restate what each post already says. No prices or returns quoted.
+
+A3. Links from every service page to every guide (fixes the 16 thinly linked posts)
+    NEW  src/components/seo/topic-guides.tsx
+    src/app/insurance/page.tsx, loans/page.tsx, mutual-funds/page.tsx,
+    real-estate/page.tsx, real-estate/[place]/page.tsx (Pune, Ahmedabad,
+    GIFT City, Dholera), real-estate/[place]/[area]/page.tsx (all Pune areas),
+    about-us/page.tsx, src/components/seo/city-page.tsx (/pune and /ahmedabad)
+
+A4. Business details for search engines and AI tools
+    src/app/layout.tsx                adds map coordinates (approximate, Amanora)
+                                      and a map link once you set one
+    src/lib/seo.ts                    slots for the Google Maps link, Google
+                                      Search Console token and Bing token
+
+A5. Update 19 items (included again)
+    Meta descriptions no longer cut off (23 pages); service areas in schema
+    (Pune, Ahmedabad, named east Pune areas, GIFT City, Dholera).
+    src/app/privacy-policy/page.tsx, terms-of-use/page.tsx, real-estate/page.tsx,
+    src/lib/seo.ts, src/app/layout.tsx and the two blog files.
+
+A6. Duplicate area pages fixed (Amanora, Magarpatta, Hadapsar, Kharadi, 32 pages)
+    src/lib/pune-intents.ts
+    src/app/real-estate/[place]/[area]/[intent]/page.tsx
+    NEW  src/lib/pune-distances.ts    straight-line distances between the 4 areas
+    NEW  src/lib/area-facts.ts        optional slot for your own facts (not needed)
+    What changed on each page:
+    - The same 5-point checklist on every area is now 3 points for the property
+      type plus 2 points written for that area (Solapur Road traffic, Cybercity,
+      EON IT Park, tower-to-tower differences in Amanora, and so on), all taken
+      from what the area pages already say.
+    - The identical 4-step list and the repeated "do I pay" and "can I sell"
+      questions were removed. One sentence about how it works names the area.
+    - A new section shows how far the area is from the other three.
+    Measured result (same-service pages in different areas, 5-word overlap):
+      whole page: 54% before, 43% now
+      page-specific text only (menus, forms, footers removed): 31%; 561 own words per page
+      same area, different service: 24% on page-specific text.
+
+=====================================================================
+PART B. NEEDS YOU OR A THIRD PARTY (kept to what only you can do)
+=====================================================================
+B1. Google Business Profile approved   (Google; appeal 0-3727000042161 pending)
+    Then send me the Maps link so I set GOOGLE_PROFILE_URL in src/lib/seo.ts.
+B2. Google Search Console: add assetzpro.com, choose "HTML tag", copy the code
+    inside content="..." and send it to me. I paste it into
+    GOOGLE_SITE_VERIFICATION in src/lib/seo.ts. Then submit /sitemap.xml.
+B3. Bing Webmaster Tools: same steps, token goes in BING_SITE_VERIFICATION.
+B4. 10 real Google reviews from real clients, in their own words. No payment.
+B5. Optional, later: if you want the pages stronger still, send 3 facts you have
+    seen or closed per area and I add them in src/lib/area-facts.ts.
+B6. Listings with identical name, address and number: Bing Places, Justdial,
+    Sulekha, MagicBricks, 99acres. Only the owner of the account can create them.
+B7. 3 to 5 real links from other sites: a guest post, a society or developer
+    page, a local business association. Spam links already pointing at the
+    site are ignored by Google; do not buy more.
+B8. Replace the ChatGPT Business Hub About text with Option A.
+B9. Check page speed: open pagespeed.web.dev, test the home page and one area
+    page, send me the scores.
+
+NOT CHANGED, ON PURPOSE
+- Opening hours in schema: you meet by appointment, so none are claimed.
+- Ahmedabad map coordinates: not added until you confirm the exact office.
+- Sitemap dates: already come from real page dates, so left alone.

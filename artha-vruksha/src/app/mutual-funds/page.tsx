@@ -5,6 +5,7 @@ import { ShortAnswer } from "@/components/seo/short-answer";
 import { FaqSection } from "@/components/seo/faq-section";
 import { OfficialSources } from "@/components/seo/official-sources";
 import { RelatedGuides } from "@/components/seo/related-guides";
+import { TopicGuides } from "@/components/seo/topic-guides";
 import { breadcrumbLd, webPageLd, formatDate, PAGE_DATES, SITE_URL } from "@/lib/seo";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -252,6 +253,7 @@ export default function MutualFunds() {
       <OfficialSources keys={["amfi", "sebi", "scores", "it"]} />
 
       <RelatedGuides items={related} />
+      <TopicGuides category="Mutual Funds" heading="All mutual fund guides" />
 
       <section className="py-16 md:py-20 hero-mf text-primary-foreground">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-[1.2fr_1fr] gap-8 items-center">

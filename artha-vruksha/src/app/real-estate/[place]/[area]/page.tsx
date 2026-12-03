@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { ShortAnswer } from "@/components/seo/short-answer";
 import { FaqSection } from "@/components/seo/faq-section";
 import { OfficialSources } from "@/components/seo/official-sources";
+import { TopicGuides } from "@/components/seo/topic-guides";
 import { RequirementBar } from "@/components/requirement-bar";
 import { Button } from "@/components/ui/button";
 import { PUNE_AREAS, PUNE_AREA_ORDER, type PuneAreaSlug } from "@/lib/pune-areas";
@@ -14,6 +15,9 @@ import { PUNE_SOCIETIES } from "@/lib/pune-societies";
 import { BHK_COPY } from "@/lib/pune-bhk";
 import { INTENT_AREAS, INTENT_ORDER, INTENT_LABEL } from "@/lib/pune-intents";
 import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
+
+/** Guides linked from every Pune area page, so each article is reachable from the places it helps with. */
+const AREA_GUIDES = ["buy-sell-rent-home-east-pune-guide","hadapsar-kharadi-mundhwa-property-guide","rent-in-kharadi-vs-magarpatta-pune","1-bhk-2-bhk-or-3-bhk-how-to-choose-pune","leave-and-license-agreement-pune-explained","how-to-check-a-property-agent-is-rera-registered"];
 
 type Params = { place: string; area: string };
 
@@ -181,6 +185,7 @@ export default async function PuneAreaPage({ params }: { params: Promise<Params>
 
       <FaqSection faqs={a.faqs} heading={`Property in ${a.name}: common questions`} />
       <OfficialSources keys={["maharera"]} />
+      <TopicGuides slugs={AREA_GUIDES} heading={`Guides for renting and buying in ${a.name}`} />
 
       <section className="py-12 bg-background border-t border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

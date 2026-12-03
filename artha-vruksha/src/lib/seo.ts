@@ -6,12 +6,21 @@ export const SITE_URL = "https://assetzpro.com";
 export const GOOGLE_REVIEW_URL = "https://g.page/r/CZf-0REHxazCEBM/review";
 export const INSTAGRAM_URL = "https://www.instagram.com/assetzpro";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/145467333/";
-export const SOCIAL_PROFILES: string[] = [INSTAGRAM_URL, LINKEDIN_URL];
+/** Paste the public Google Maps link of the Business Profile here (the one that opens the listing, not the review link). It is added to the structured data once set. */
+export const GOOGLE_PROFILE_URL = "";
+/** Search Console and Bing Webmaster ownership tokens. Paste only the token text (the content="..." value) once each tool shows it. Empty means no tag is added. */
+export const GOOGLE_SITE_VERIFICATION = "";
+export const BING_SITE_VERIFICATION = "";
+export const SOCIAL_PROFILES: string[] = [INSTAGRAM_URL, LINKEDIN_URL, ...(GOOGLE_PROFILE_URL ? [GOOGLE_PROFILE_URL] : [])];
 const OG_IMAGE = { url: "/og-image.png", width: 1200, height: 630, alt: "Assetzpro Services" };
 
 /** Keeps description under Google's visible length without cutting mid-word. */
 export function clamp(text: string, max = 155) {
   if (text.length <= max) return text;
+  // Prefer ending on a full sentence so the snippet never stops mid-thought.
+  const head = text.slice(0, max);
+  const stop = Math.max(head.lastIndexOf(". "), head.lastIndexOf("? "), head.lastIndexOf("! "));
+  if (stop >= 90) return head.slice(0, stop + 1);
   return text.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
 }
 

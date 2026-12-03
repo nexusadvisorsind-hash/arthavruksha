@@ -4,6 +4,7 @@ import { ShortAnswer } from "@/components/seo/short-answer";
 import { FaqSection } from "@/components/seo/faq-section";
 import { OfficialSources } from "@/components/seo/official-sources";
 import { RelatedGuides } from "@/components/seo/related-guides";
+import { TopicGuides } from "@/components/seo/topic-guides";
 import { breadcrumbLd, webPageLd, formatDate, PAGE_DATES, SITE_URL } from "@/lib/seo";
 import { NearYou, PUNE_AREA_LINE, AHMEDABAD_AREA_LINE, MEET_LINE } from "@/components/near-you";
 import Link from "next/link";
@@ -225,6 +226,7 @@ export default function Loans() {
       <OfficialSources keys={["rbi", "cibil"]} />
 
       <RelatedGuides items={related} />
+      <TopicGuides category="Loans" heading="All loan guides" />
 
       <section className="py-16 md:py-20 hero-loan text-primary-foreground">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-[1.2fr_1fr] gap-8 items-center">

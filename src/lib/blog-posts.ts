@@ -67,7 +67,7 @@ export const blogPosts: BlogPost[] = [
     slug: "amanora-park-town-rental-guide",
     category: "Real Estate",
     title: "Property in Amanora: Rent, Buy and Lease Guide",
-    excerpt: "Looking for property in Amanora Park Town, Hadapsar? Here is what to check when you rent, lease, buy or sell a flat, a shop or an office, and how to choose an agent.",
+    excerpt: "Renting, leasing, buying or selling in Amanora Park Town, Hadapsar? What to check for a flat, shop or office, and how to start.",
     readTime: "5 min read",
     date: "November 2026",
     links: [
@@ -113,7 +113,7 @@ export const blogPosts: BlogPost[] = [
     slug: "leave-and-license-agreement-pune-explained",
     category: "Real Estate",
     title: "Leave and License Agreement in Pune Explained",
-    excerpt: "A leave and license agreement is the usual way to rent a home in Maharashtra. Here is what it is, what goes in it and what both sides should do before signing.",
+    excerpt: "A leave and license agreement is the usual way to rent a home in Maharashtra. What it is, what goes in it and what to check before signing.",
     readTime: "5 min read",
     date: "November 2026",
     links: [
@@ -158,7 +158,7 @@ export const blogPosts: BlogPost[] = [
     slug: "rent-in-kharadi-vs-magarpatta-pune",
     category: "Real Estate",
     title: "Rent in Kharadi vs Magarpatta, Pune",
-    excerpt: "Kharadi and Magarpatta are two of east Pune's most asked-about areas for rent. Here is how to compare them for a flat, without relying on rumours about prices.",
+    excerpt: "Kharadi and Magarpatta are two of east Pune's most asked-about rental areas. How to compare them for a flat, using facts and not rumours.",
     readTime: "4 min read",
     date: "November 2026",
     links: [
@@ -332,6 +332,7 @@ export const blogPosts: BlogPost[] = [
     slug: "sip-mistakes-first-time-investors",
     category: "Mutual Funds",
     title: "5 Mistakes First-Time SIP Investors Make (and How to Avoid Them)",
+    seoTitle: "5 Mistakes First-Time SIP Investors Make | Assetzpro",
     excerpt:
       "Starting your first SIP is exciting — but small early mistakes can quietly cost you years of growth. Here's what to watch for.",
     readTime: "5 min read",
@@ -523,6 +524,7 @@ export const blogPosts: BlogPost[] = [
     slug: "why-one-team-beats-four-specialists",
     category: "Personal Finance",
     title: "Why One Team Beats Four Separate Specialists for Your Finances",
+    seoTitle: "Why One Team Beats Four Finance Specialists | Assetzpro",
     excerpt:
       "Your property broker, mutual fund agent, insurance agent and loan officer rarely talk to each other. Here's why that costs you more than you'd think.",
     readTime: "4 min read",
@@ -560,6 +562,9 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 ];
+
+import { moreBlogPosts } from "@/lib/blog-posts-more";
+blogPosts.push(...moreBlogPosts);
 
 export function getPostBySlug(slug: string) {
   return blogPosts.find((p) => p.slug === slug);

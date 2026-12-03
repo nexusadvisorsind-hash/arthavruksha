@@ -7,12 +7,17 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { ShortAnswer } from "@/components/seo/short-answer";
 import { FaqSection } from "@/components/seo/faq-section";
 import { OfficialSources } from "@/components/seo/official-sources";
+import { TopicGuides } from "@/components/seo/topic-guides";
 import { RequirementBar } from "@/components/requirement-bar";
 import { Button } from "@/components/ui/button";
 import { PUNE_AREAS, PUNE_AREA_ORDER, type PuneAreaSlug } from "@/lib/pune-areas";
 import { PUNE_SOCIETIES } from "@/lib/pune-societies";
+import { BHK_COPY } from "@/lib/pune-bhk";
 import { INTENT_AREAS, INTENT_ORDER, INTENT_LABEL } from "@/lib/pune-intents";
 import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
+
+/** Guides linked from every Pune area page, so each article is reachable from the places it helps with. */
+const AREA_GUIDES = ["buy-sell-rent-home-east-pune-guide","hadapsar-kharadi-mundhwa-property-guide","rent-in-kharadi-vs-magarpatta-pune","1-bhk-2-bhk-or-3-bhk-how-to-choose-pune","leave-and-license-agreement-pune-explained","how-to-check-a-property-agent-is-rera-registered"];
 
 type Params = { place: string; area: string };
 
@@ -112,6 +117,23 @@ export default async function PuneAreaPage({ params }: { params: Promise<Params>
 
       <section className="py-16 md:py-20 bg-background">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-heading font-bold text-3xl md:text-4xl text-primary mb-6">1 BHK, 2 BHK and 3 BHK flats in {a.name}</h2>
+          <p className="font-body text-foreground-muted leading-relaxed mb-5">
+            Whether you want a 1 BHK, 2 BHK or 3 BHK flat in {a.name} for rent or for sale, the size label is only the start. Compare the actual carpet area, the floor, parking and maintenance. No rent or price is listed here, because availability changes daily.
+          </p>
+          <dl className="space-y-4">
+            {([["1 BHK flat in " + a.name, BHK_COPY[a.slug].one], ["2 BHK flat in " + a.name, BHK_COPY[a.slug].two], ["3 BHK flat in " + a.name, BHK_COPY[a.slug].three]] as const).map(([t, d]) => (
+              <div key={t}>
+                <dt className="font-heading font-semibold text-xl text-primary">{t}</dt>
+                <dd className="font-body text-foreground-muted leading-relaxed">{d}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 bg-background">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading font-bold text-3xl md:text-4xl text-primary mb-6">{a.checks.heading}</h2>
           <ul className="space-y-3">
             {a.checks.items.map((c) => (
@@ -163,6 +185,7 @@ export default async function PuneAreaPage({ params }: { params: Promise<Params>
 
       <FaqSection faqs={a.faqs} heading={`Property in ${a.name}: common questions`} />
       <OfficialSources keys={["maharera"]} />
+      <TopicGuides slugs={AREA_GUIDES} heading={`Guides for renting and buying in ${a.name}`} />
 
       <section className="py-12 bg-background border-t border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

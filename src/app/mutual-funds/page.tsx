@@ -1,9 +1,11 @@
+import { NearYou, PUNE_AREA_LINE, AHMEDABAD_AREA_LINE, MEET_LINE } from "@/components/near-you";
 import { pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ShortAnswer } from "@/components/seo/short-answer";
 import { FaqSection } from "@/components/seo/faq-section";
 import { OfficialSources } from "@/components/seo/official-sources";
 import { RelatedGuides } from "@/components/seo/related-guides";
+import { TopicGuides } from "@/components/seo/topic-guides";
 import { breadcrumbLd, webPageLd, formatDate, PAGE_DATES, SITE_URL } from "@/lib/seo";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -52,8 +54,8 @@ const howItWorks = [
 ];
 
 export const metadata = pageMeta({
-  title: 'Mutual Fund Distributor in Pune & Ahmedabad | Assetzpro',
-  description: 'AMFI-registered mutual fund distributor (ARN 106715). Start a SIP, plan a goal and see what it could grow to with free calculators. Pune and Ahmedabad.',
+  title: 'Mutual Fund Distributor & SIP in Pune and Ahmedabad',
+  description: 'AMFI-registered mutual fund distributor (ARN 106715) in Pune and Ahmedabad. Start a SIP, choose ELSS tax savers and plan a goal with free calculators.',
   path: '/mutual-funds',
 });
 
@@ -70,7 +72,7 @@ const serviceJsonLd = {
   name: "Mutual Fund Distributor & SIP Investment Services",
   description:
     "AMFI-registered Mutual Fund Distributor (ARN 106715) helping clients start SIPs, ELSS tax-saver funds and liquid funds across Maharashtra & Gujarat.",
-  provider: { "@type": "Person", name: "Anup Vatyani", jobTitle: "AMFI-registered Mutual Fund Distributor", identifier: "ARN 106715", sameAs: ["https://giftcityfunds.in"], worksFor: { "@id": `${SITE_URL}/#organization` } },
+  provider: { "@type": "Person", name: "Anup Vatyani", jobTitle: "AMFI-registered Mutual Fund Distributor", identifier: "ARN 106715", sameAs: ["https://giftcityfunds.in/"], worksFor: { "@id": `${SITE_URL}/#organization` } },
   areaServed: [
     { "@type": "State", name: "Maharashtra" },
     { "@type": "State", name: "Gujarat" },
@@ -222,7 +224,7 @@ export default function MutualFunds() {
           </div>
           <div>
             <Button asChild variant="gold" size="lg">
-              <a href="https://giftcityfunds.in" target="_blank" rel="noopener">Visit GIFT City Funds <ArrowRight className="ml-2 h-5 w-5" /></a>
+              <a href="https://giftcityfunds.in/" target="_blank" rel="noopener">Visit GiftCityFunds.in <ArrowRight className="ml-2 h-5 w-5" /></a>
             </Button>
           </div>
         </div>
@@ -239,9 +241,19 @@ export default function MutualFunds() {
         </section>
       )}
 
+      <NearYou
+        heading="Mutual fund distributor near you in Pune and Ahmedabad"
+        paragraphs={[
+          `Searching for a mutual fund distributor or SIP agent near you? Anup Vatyani, an AMFI-registered Mutual Fund Distributor (ARN 106715), helps people in Pune and Ahmedabad complete KYC, choose funds for a goal and start a SIP, including ELSS tax-saver funds. He earns a distribution commission from the fund houses, which is disclosed, and does not charge you a fee. Mutual Fund investments are subject to market risks, read all scheme related documents carefully.`,
+          `In Pune this includes ${PUNE_AREA_LINE}. In Ahmedabad it includes ${AHMEDABAD_AREA_LINE}. ${MEET_LINE} Message your goal and your area on WhatsApp to start.`,
+        ]}
+        links={[{ href: "/pune", label: "SIP, insurance, loans and property in Pune" }, { href: "/ahmedabad", label: "SIP, insurance, loans and property in Ahmedabad" }]}
+      />
+
       <OfficialSources keys={["amfi", "sebi", "scores", "it"]} />
 
       <RelatedGuides items={related} />
+      <TopicGuides category="Mutual Funds" heading="All mutual fund guides" />
 
       <section className="py-16 md:py-20 hero-mf text-primary-foreground">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-[1.2fr_1fr] gap-8 items-center">

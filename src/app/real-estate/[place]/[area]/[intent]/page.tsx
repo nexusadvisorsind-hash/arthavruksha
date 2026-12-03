@@ -11,7 +11,9 @@ import { RequirementBar } from "@/components/requirement-bar";
 import { Button } from "@/components/ui/button";
 import { PUNE_AREAS, type PuneAreaSlug } from "@/lib/pune-areas";
 import { PUNE_SOCIETIES } from "@/lib/pune-societies";
-import { INTENT_AREAS, INTENT_ORDER, INTENT_LABEL, buildIntentPage, type IntentSlug } from "@/lib/pune-intents";
+import { INTENT_AREAS, INTENT_ORDER, INTENT_LABEL, buildIntentPage, parseIntent, type IntentSlug } from "@/lib/pune-intents";
+import { distancesFrom } from "@/lib/pune-distances";
+import { factsFor } from "@/lib/area-facts";
 import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
 
 type Params = { place: string; area: string; intent: string };
@@ -44,14 +46,24 @@ export default async function IntentPage({ params }: { params: Promise<Params> }
   const societies = PUNE_SOCIETIES[p.area as PuneAreaSlug] ?? [];
   const sibling = INTENT_ORDER.filter((s) => s !== p.intent);
   const otherAreas = INTENT_AREAS.filter((s) => s !== p.area);
-  const typeWord = page.kind === "flat" ? "flat" : page.kind;
+  const typeWord = page.typeWord;
+  const intentLabel = INTENT_LABEL[p.intent as IntentSlug].toLowerCase();
+  const dist = distancesFrom(p.area as PuneAreaSlug);
+  const facts = factsFor(p.area as PuneAreaSlug, p.intent as IntentSlug);
+  const parsed = parseIntent(p.intent);
+  const distIntro =
+    parsed?.kind === "flat"
+      ? `If you work in another part of east Pune, these straight-line distances from ${page.areaFull} show which areas to look at first. Check the real route at your usual hour before you decide.`
+      : parsed?.kind === "shop"
+        ? `Shoppers and passers-by for a unit in ${page.areaFull} often come from the areas around it. These straight-line distances show how close the nearby areas are, which helps when you judge footfall.`
+        : `Staff and customers for an office or commercial unit in ${page.areaFull} often travel from the areas around it. These straight-line distances show how close they are, which helps when you compare locations.`;
   const barAreas = [area.name, ...area.near.map((n) => PUNE_AREAS[n].name), "Other area in Pune"];
 
   const serviceLd = {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${SITE_URL}${path}#service`,
-    serviceType: `Real estate brokerage: ${typeWord} for ${page.mode}`,
+    serviceType: `Real estate brokerage: ${intentLabel}`,
     name: page.h1,
     description: page.description,
     url: `${SITE_URL}${path}`,
@@ -129,13 +141,8 @@ export default async function IntentPage({ params }: { params: Promise<Params> }
       <section className="py-16 md:py-20 bg-background">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading font-bold text-3xl md:text-4xl text-primary mb-6">How it works</h2>
-          <ol className="space-y-4 list-decimal pl-6">
-            {page.steps.map((s) => (
-              <li key={s.title} className="font-body text-foreground-muted leading-relaxed">
-                <strong className="text-primary font-semibold">{s.title}.</strong> {s.body}
-              </li>
-            ))}
-          </ol>
+          <p className="font-body text-foreground-muted leading-relaxed">{page.how}</p>
+          <p className="font-body text-sm text-foreground-muted mt-4">Deposit, rent or price, lock-in and notice period go into a written agreement, and nothing is paid before the terms are written down.</p>
         </div>
       </section>
 
@@ -151,6 +158,34 @@ export default async function IntentPage({ params }: { params: Promise<Params> }
             <p className="font-body text-sm text-foreground-muted">
               Names are listed to help you find the right area. Availability changes daily, so message your society, BHK and budget on WhatsApp for current options.
             </p>
+          </div>
+        </section>
+      )}
+
+      {facts && (
+        <section className="py-12 bg-background border-t border-border">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="font-heading font-bold text-2xl md:text-3xl text-primary mb-4">What we have seen in {page.areaShort} (checked {facts.asOf})</h2>
+            <ul className="list-disc pl-6 space-y-2 font-body text-foreground-muted leading-relaxed">
+              {facts.facts.map((f) => <li key={f}>{f}</li>)}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {dist.length > 0 && (
+        <section className="py-12 bg-surface border-y border-border">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="font-heading font-bold text-2xl md:text-3xl text-primary mb-4">How far is {page.areaShort} from the areas around it?</h2>
+            <p className="font-body text-foreground-muted leading-relaxed mb-4">{distIntro}</p>
+            <ul className="space-y-1 font-body text-foreground-muted">
+              {dist.map((d) => (
+                <li key={d.slug}>
+                  <Link href={`/real-estate/pune/${d.slug}`} className="text-primary underline underline-offset-2 hover:text-secondary">{d.name}</Link>: about {d.km} km in a straight line
+                </li>
+              ))}
+            </ul>
+            <p className="font-body text-sm text-foreground-muted mt-4">Distances are approximate and measured between area centres. Road distance and travel time are longer and depend on the route and the hour.</p>
           </div>
         </section>
       )}
@@ -197,7 +232,7 @@ export default async function IntentPage({ params }: { params: Promise<Params> }
             <p className="font-body text-primary-foreground/85 measure">Message or call {PHONE_DISPLAY}. Meetings are by appointment.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button asChild variant="gold" size="lg"><a href={whatsappLink(`Hello, I am looking for a ${typeWord} for ${page.mode} in ${page.areaFull}, Pune. Please contact me.`)} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowRight className="ml-2 h-5 w-5" /></a></Button>
+            <Button asChild variant="gold" size="lg"><a href={whatsappLink(`Hello, I am looking for ${intentLabel} in ${page.areaFull}, Pune. Please contact me.`)} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowRight className="ml-2 h-5 w-5" /></a></Button>
             <Button asChild variant="outline" size="lg" className="border-white/40 text-white hover:bg-white/10"><Link href="/contact">Enquiry form</Link></Button>
           </div>
         </div>

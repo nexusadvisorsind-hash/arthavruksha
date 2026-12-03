@@ -1,9 +1,12 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { blogPosts, getPostBySlug } from "@/lib/blog-posts";
 import { pageMeta, isoDate, SITE_URL, breadcrumbLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
+import { FaqSection } from "@/components/seo/faq-section";
+import { BLOG_FAQS } from "@/lib/blog-faqs";
 import { ArrowRight, ArrowLeft, Clock, Calendar } from "lucide-react";
 
 const categoryColors: Record<string, string> = {
@@ -24,6 +27,29 @@ const categoryLink: Record<string, string> = {
 
 type BlogPostParams = { params: Promise<{ slug: string }> };
 
+
+/** Renders [text](url) inside a paragraph as a plain, followed link. External links open in a new tab with rel="noopener" only. */
+function renderInline(text: string): ReactNode[] {
+  const parts: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let k = 0;
+  const cls = "text-secondary underline underline-offset-2 hover:text-primary";
+  while ((m = re.exec(text))) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    const [, label, href] = m;
+    parts.push(
+      href.startsWith("/")
+        ? <Link key={k++} href={href} className={cls}>{label}</Link>
+        : <a key={k++} href={href} target="_blank" rel="noopener" className={cls}>{label}</a>,
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
 }
@@ -42,6 +68,7 @@ export default async function BlogPost({ params }: BlogPostParams) {
 
   const others = blogPosts.filter((p) => p.slug !== post.slug);
   const related = [...others.filter((p) => p.category === post.category), ...others.filter((p) => p.category !== post.category)].slice(0, 2);
+  const faqs = BLOG_FAQS[post.slug];
   const wordCount = post.sections.reduce((n, sec) => n + sec.body.join(" ").split(/\s+/).length, 0);
 
   const articleJsonLd = {
@@ -115,7 +142,7 @@ export default async function BlogPost({ params }: BlogPostParams) {
                 )}
                 {s.body.map((p, j) => (
                   <p key={j} className="font-body text-base text-foreground-muted leading-relaxed mb-4">
-                    {p}
+                    {renderInline(p)}
                   </p>
                 ))}
               </div>
@@ -150,6 +177,8 @@ export default async function BlogPost({ params }: BlogPostParams) {
         </div>
         </div>
       </article>
+
+      {faqs && <FaqSection faqs={faqs} heading="Common questions about this topic" />}
 
       {related.length > 0 && (
         <section className="py-16 bg-surface border-t border-border">

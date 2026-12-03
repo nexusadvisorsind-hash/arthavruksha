@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 export const metadata = pageMeta({
   title: "Terms of Use | Assetzpro Services",
   description:
-    "Terms for using assetzpro.com: information only, property details are indicative, no investment advice, illustrative calculators, and where registrations are held.",
+    "Terms for using assetzpro.com: information only, indicative property details, no investment advice and illustrative calculators.",
   path: "/terms-of-use",
 });
 

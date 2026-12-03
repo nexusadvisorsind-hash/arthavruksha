@@ -1,9 +1,11 @@
+import { NearYou, PUNE_AREA_LINE, AHMEDABAD_AREA_LINE, MEET_LINE } from "@/components/near-you";
 import { pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ShortAnswer } from "@/components/seo/short-answer";
 import { FaqSection } from "@/components/seo/faq-section";
 import { OfficialSources } from "@/components/seo/official-sources";
 import { RelatedGuides } from "@/components/seo/related-guides";
+import { TopicGuides } from "@/components/seo/topic-guides";
 import { breadcrumbLd, webPageLd, formatDate, PAGE_DATES, SITE_URL } from "@/lib/seo";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -32,8 +34,8 @@ import { MapPin } from "lucide-react";
 import { ScrollTimeline } from "@/components/scroll-timeline";
 
 export const metadata = pageMeta({
-  title: 'Rent, Lease, Buy & Sell Property in Pune, Ahmedabad',
-  description: 'Flats, shops and offices for rent, lease, buy and sell in Pune, Ahmedabad, GIFT City and Dholera. MahaRERA and GujRERA registered agents.',
+  title: 'Property Dealer in Pune and Ahmedabad: Flats, Shops, Offices',
+  description: 'MahaRERA and GujRERA registered agents for flats, shops, offices and commercial space on rent, lease or sale in Pune, Ahmedabad, GIFT City and Dholera.',
   path: '/real-estate',
 });
 
@@ -286,11 +288,21 @@ export default function RealEstate() {
         </section>
       )}
 
+      <NearYou
+        heading="Property dealer and real estate agent near you in Pune and Ahmedabad"
+        paragraphs={[
+          `Looking for a property dealer or real estate agent near you? Pavan Vatyani is MahaRERA registered (A52100037796) for Pune, and Anup Vatyani is GujRERA registered (AG/AHMEDABAD/AHMEDABAD CITY/A403336/200529) for Ahmedabad. Flats for rent and sale, offices, shops and commercial space for lease and sale are handled, and the registration is checked on the official RERA website before a visit is fixed.`,
+          `In Pune this includes ${PUNE_AREA_LINE}. In Ahmedabad it includes ${AHMEDABAD_AREA_LINE}. ${MEET_LINE} Message the type of property, the area, your budget and your date on WhatsApp to start.`,
+        ]}
+        links={[{ href: "/real-estate/pune", label: "Property in Pune areas" }, { href: "/real-estate/ahmedabad", label: "Property in Ahmedabad" }]}
+      />
+
       <FaqSection faqs={faqs} />
 
       <OfficialSources keys={["maharera", "gujrera", "rbi"]} />
 
       <RelatedGuides items={related} />
+      <TopicGuides category="Real Estate" heading="All property guides" />
 
       <section className="py-16 md:py-20 hero-re text-primary-foreground">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-[1.2fr_1fr] gap-8 items-center">

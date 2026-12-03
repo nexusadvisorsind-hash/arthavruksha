@@ -1,6 +1,7 @@
 import { pageMeta, breadcrumbLd, formatDate, PAGE_DATES } from "@/lib/seo";
 import { ShortAnswer } from "@/components/seo/short-answer";
 import { JsonLd } from "@/components/seo/json-ld";
+import { TopicGuides } from "@/components/seo/topic-guides";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -67,7 +68,7 @@ const personJsonLd = {
         "AMFI-registered Mutual Fund Distributor (ARN 106715) with 24+ years in banking and financial services.",
       knowsAbout: ["Mutual Funds", "GIFT City IFSC", "Regulatory Compliance", "Investor Education"],
       worksFor: { "@id": "https://assetzpro.com/#organization" },
-      sameAs: ["https://giftcityfunds.in"],
+      sameAs: ["https://giftcityfunds.in/"],
       hasCredential: [
         { "@type": "EducationalOccupationalCredential", credentialCategory: "AMFI registration", name: "AMFI-Registered Mutual Fund Distributor, ARN 106715", recognizedBy: { "@type": "Organization", name: "Association of Mutual Funds in India" } },
         { "@type": "EducationalOccupationalCredential", credentialCategory: "RERA registration", name: "GujRERA real estate agent, AG/AHMEDABAD/AHMEDABAD CITY/A403336/200529", recognizedBy: { "@type": "Organization", name: "Gujarat Real Estate Regulatory Authority" } },
@@ -97,10 +98,10 @@ const founders = [
     credentials: [
       "24+ years in banking & financial services",
       "Ex-banker",
+      "Gujarat RERA Registered — AG/AHMEDABAD/AHMEDABAD CITY/A403336/200529",
       "AMFI-Registered Mutual Fund Distributor — ARN 106715",
       "A decade of dedicated Mutual Fund Distribution (MFD) experience",
       "Focus area: GIFT City / IFSC fund structures, regulatory frameworks, investor education",
-      "Gujarat RERA Registered — AG/AHMEDABAD/AHMEDABAD CITY/A403336/200529",
     ],
   },
   {
@@ -141,13 +142,13 @@ export default function AboutUs() {
           <Reveal>
             <h1 className="font-heading font-bold text-4xl md:text-6xl leading-[1.08] mb-6 max-w-3xl">Steady, plain-spoken, by the book</h1>
             <p className="font-body text-lg text-primary-foreground/85 leading-relaxed measure">
-              Assetzpro Services brings mutual funds, real estate, insurance and loans under one team. Each is handled by an individually registered professional, explained in plain language, with no quick wins promised.
+              Assetzpro Services brings real estate, mutual funds, insurance and loans under one team. Each is handled by an individually registered professional, explained in plain language, with no quick wins promised.
             </p>
           </Reveal>
           <Image src="/brand/logo-icon-192.png" alt="Assetzpro Services" width={160} height={160} className="hidden md:block h-36 w-auto" />
         </div>
       </section>
-      <ShortAnswer updated={formatDate(PAGE_DATES["/about-us"])}>Assetzpro Services is a family business in Pune and Ahmedabad that helps with mutual funds, property, insurance and loans. The registrations are held by the individuals named on this page: Anup Vatyani (AMFI mutual fund distributor and GujRERA agent), Pavan Vatyani (MahaRERA agent) and Menka Motwani (IRDAI insurance agent). Meetings are by appointment.</ShortAnswer>
+      <ShortAnswer updated={formatDate(PAGE_DATES["/about-us"])}>Assetzpro Services is a family business in Pune and Ahmedabad that helps with property, mutual funds, insurance and loans. The registrations are held by the individuals named on this page: Anup Vatyani (AMFI mutual fund distributor and GujRERA agent), Pavan Vatyani (MahaRERA agent) and Menka Motwani (IRDAI insurance agent). Meetings are by appointment.</ShortAnswer>
 
       <section className="py-16 md:py-24 bg-background">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_1fr] gap-12">
@@ -256,6 +257,8 @@ export default function AboutUs() {
           </ul>
         </div>
       </section>
+
+      <TopicGuides category="Personal Finance" heading="Guides on how Assetzpro approaches money" />
 
       <section className="py-16 md:py-20 hero-navy text-primary-foreground">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-[1.2fr_1fr] gap-8 items-center">

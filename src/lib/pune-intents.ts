@@ -1,5 +1,6 @@
 import type { Faq } from "@/components/seo/faq-section";
 import { PUNE_AREAS, type PuneAreaSlug } from "@/lib/pune-areas";
+import { factsFor } from "@/lib/area-facts";
 
 /**
  * Exact-search pages: /real-estate/pune/[area]/[kind]-for-[mode]
@@ -30,7 +31,32 @@ export const INTENT_ORDER: IntentSlug[] = [
 
 /** Areas that have intent pages (phase 1). */
 /** Areas that have hand-written intent pages. Other areas keep their single area page. */
-export const INTENT_AREAS: PuneAreaSlug[] = ["amanora", "magarpatta", "kharadi", "hadapsar"];
+export const CORE_AREAS: PuneAreaSlug[] = ["amanora", "magarpatta", "kharadi", "hadapsar"];
+export const INTENT_AREAS: PuneAreaSlug[] = [
+  ...CORE_AREAS,
+  "viman-nagar",
+  "kalyani-nagar",
+  "mundhwa",
+  "koregaon-park",
+  "koregaon-park-annexe",
+];
+/** Areas people search all the time get every property type. The others get the four types with real search demand. */
+export const FOCUS_INTENTS: IntentSlug[] = ["flat-for-rent", "flat-for-sale", "commercial-space-for-lease", "commercial-space-for-sale"];
+/**
+ * Which pages are offered to Google. Every page stays live and linked for visitors, but a page is only
+ * indexed when it has real search demand or carries facts that only Assetzpro can supply. Pages left out
+ * carry "noindex, follow" and are missing from the sitemap, so the number of near-similar pages that
+ * Google sees stays small. Filling AREA_FACTS for a page turns its indexing on automatically.
+ */
+const INDEXED_CORE: IntentSlug[] = ["flat-for-rent", "flat-for-sale", "office-for-rent", "commercial-space-for-lease", "commercial-space-for-sale"];
+const INDEXED_OTHER: IntentSlug[] = ["flat-for-rent", "flat-for-sale"];
+export function isIndexable(area: PuneAreaSlug, intent: IntentSlug): boolean {
+  if (factsFor(area, intent)) return true;
+  return (CORE_AREAS.includes(area) ? INDEXED_CORE : INDEXED_OTHER).includes(intent);
+}
+export function intentsFor(area: PuneAreaSlug): IntentSlug[] {
+  return CORE_AREAS.includes(area) ? INTENT_ORDER : FOCUS_INTENTS;
+}
 
 export function isBhk(slug: string): slug is BhkSlug {
   return /^[123]-bhk-flat$/.test(slug);
@@ -370,6 +396,76 @@ const GENERIC: Record<TypeSlug, { q: string; a: string }[]> = {
 
 /** Area-specific points for the checklist, drawn from what each area page already says. Keyed by area, then property type. */
 const WATCH: Partial<Record<PuneAreaSlug, Record<Base, string[]>>> = {
+  "viman-nagar": {
+    flat: [
+      "Visit the street in the morning and in the evening, because road and aircraft noise differ from one street and floor to the next.",
+      "If you travel often, test the real route to the airport and to your workplace at your usual hour before you agree the rent.",
+    ],
+    office: [
+      "Nagar Road traffic changes how long staff and visitors take to arrive, so test the route at peak hour and confirm parking and access hours.",
+      "Compare the unit with space in Kalyani Nagar and Kharadi, which are close by, before you decide.",
+    ],
+    shop: [
+      "A large retail destination in the wider area changes where customers go, so look at which shops already trade on the same road.",
+      "Confirm the approved use, signage rules and parking before you pay a deposit.",
+    ],
+  },
+  "kalyani-nagar": {
+    flat: [
+      "Many buildings here are well established, so ask the building's age and compare maintenance between older and newer ones.",
+      "Test the route to Koregaon Park, Viman Nagar or Yerawada at your usual hour, because the Nagar Road side can be slow at peak times.",
+    ],
+    office: [
+      "Confirm that the unit is approved for office use and that clients can reach it easily, as access differs from street to street.",
+      "Compare buildings on parking and access hours, not only on rent per square foot.",
+    ],
+    shop: [
+      "Showrooms and retail units depend on the road they face, so compare frontage and visibility on that road.",
+      "Ask who the current tenant is and what rent is paid if the unit is already let.",
+    ],
+  },
+  mundhwa: {
+    flat: [
+      "Newer projects and older buildings both exist, so check the MahaRERA registration and possession date for a project and the approach road for any building.",
+      "Test the route to Magarpatta, Kharadi or Koregaon Park at your usual hour before you commit.",
+    ],
+    office: [
+      "Offices here are mostly small and local, so confirm the approved use and the access for staff and customers.",
+      "Compare with space in Magarpatta City and Kharadi if you need a business park address.",
+    ],
+    shop: [
+      "Main-road shops and lane shops get very different footfall, so visit at your trading hours.",
+      "Check the frontage, parking and any rules on signage before you pay a deposit.",
+    ],
+  },
+  "koregaon-park": {
+    flat: [
+      "Many buildings are older, so ask for the sale deed, society records and latest tax receipts before you pay a booking amount.",
+      "Check parking and access on the exact lane, which can be tight at busy hours.",
+    ],
+    office: [
+      "Boutique offices and studios are common, so confirm the permitted use and any extra approval your business needs.",
+      "Ask about parking for staff and visitors on that lane before you sign.",
+    ],
+    shop: [
+      "Cafes, clinics and restaurants often need extra approvals, so confirm the permitted use of the unit in writing.",
+      "Visit at your trading hours to see the footfall on that lane.",
+    ],
+  },
+  "koregaon-park-annexe": {
+    flat: [
+      "Compare the same size of flat here with Koregaon Park and Mundhwa on rent, parking and maintenance before you decide.",
+      "Test the approach road to the exact building at your usual travel hour.",
+    ],
+    office: [
+      "Small offices and studios depend on access for staff and visitors, so confirm the parking and the approved use.",
+      "Compare the unit with space in Koregaon Park and Kalyani Nagar, which are close by.",
+    ],
+    shop: [
+      "Footfall depends on the road the shop faces, so visit at your trading hours before you agree the rent.",
+      "Ask for the permitted use and any signage rules in writing.",
+    ],
+  },
   amanora: {
     flat: [
       "Towers differ more from each other than Amanora differs from the next area, so name your budget and floor first and view three or four matching towers, not the whole township.",
@@ -472,8 +568,55 @@ function deriveCopy(slug: PuneAreaSlug): AreaIntentCopy {
   };
 }
 
+/** Hand-written local text for the areas that are not in AREA_COPY, so each page carries its own wording. */
+const NEW_LOCAL: Partial<Record<PuneAreaSlug, { hubs: string[]; local: Record<Base, Record<Mode, string>> }>> = {
+  "viman-nagar": {
+    hubs: ["Phoenix Marketcity and retail in the wider area", "Offices and apartment buildings near Pune airport", "Kalyani Nagar and Kharadi, close by"],
+    local: {
+      flat: { rent: "Viman Nagar sits next to Pune airport, so tenants who fly often or work on the airport and Nagar Road side look here first. Streets differ in noise and traffic, so view the exact flat in the morning and in the evening, and compare floor, building age, parking and monthly maintenance.", sale: "Buyers in Viman Nagar compare newer projects with older resale buildings. For a resale flat ask for the sale deed, society NOC, latest tax receipt and any loan details. For a project, check the MahaRERA registration and the possession date, and compare the price with similar flats on the same road." },
+      office: { rent: "Offices in Viman Nagar suit businesses that want an address near the airport with road access to Kalyani Nagar and Kharadi. Compare carpet and built-up areas, parking, access hours, the lock-in and the yearly increase, and confirm the unit is approved for office use.", sale: "Buying an office in Viman Nagar suits a business that wants its own base on the airport side. Check the title papers, the occupation certificate, the approved use and any dues to the building, and ask whether a tenant already occupies the unit and on what terms." },
+      shop: { rent: "Shops here sit among apartment buildings, offices and a large retail destination in the wider area, so customer flow varies by road. Compare frontage, parking and the permitted use, and visit at the hours you plan to trade.", sale: "A shop purchase in Viman Nagar depends on the road and on how much of the footfall passes your frontage. Check the approved use, signage rights, the current tenant and rent, the tax record and the title papers before you pay a booking amount." },
+    },
+  },
+  "kalyani-nagar": {
+    hubs: ["Restaurants, offices and retail within the area", "Koregaon Park and Viman Nagar, a short distance away", "Yerawada and the Nagar Road side"],
+    local: {
+      flat: { rent: "Kalyani Nagar lies between Koregaon Park, Viman Nagar and Yerawada, with many well-established buildings. Tenants who want a central east Pune address look here. Ask the building's age, compare maintenance and parking between older and newer buildings, and test the route to your workplace on the Nagar Road side.", sale: "Many resale flats in Kalyani Nagar are in established buildings, so the society's records matter. Ask for the sale deed, society NOC, latest tax receipt and maintenance dues certificate, and compare the price with similar flats in the same building before you pay a booking amount." },
+      office: { rent: "Offices in Kalyani Nagar suit professional firms and small businesses that want a central east Pune base. Compare buildings on parking, access hours and the approved use, and agree the lock-in, the deposit and the yearly increase in writing.", sale: "Buying an office in Kalyani Nagar suits a firm that wants a long-term base here. Check the title papers, the occupation certificate and the approved use, and ask for any dues to the building and the terms of any existing tenant." },
+      shop: { rent: "Showrooms and shops in Kalyani Nagar depend on the road they face, since the area mixes apartments, offices, restaurants and retail. Compare frontage, visibility and parking, and look at which businesses already trade nearby.", sale: "A shop purchase in Kalyani Nagar is a long-term decision, so ask who the tenant is, what rent is paid and when the agreement ends. Check the approved use, signage rights, the tax record and the title papers." },
+    },
+  },
+  "mundhwa": {
+    hubs: ["Shops along the main roads", "Magarpatta City and Kharadi, a short distance away", "Koregaon Park and Kalyani Nagar on the other side"],
+    local: {
+      flat: { rent: "Mundhwa lies between Koregaon Park and Kalyani Nagar on one side and Magarpatta, Hadapsar and Kharadi on the other, so tenants who work in those areas often choose it. Newer projects and older buildings both exist, so compare age, parking, maintenance and the approach road, and test the route to work at your usual hour.", sale: "Buyers in Mundhwa compare newer projects on possession date and RERA status, and resale flats on documents and price against similar flats in the same building. Ask for the sale deed, society NOC, latest tax receipt and any loan details." },
+      office: { rent: "Offices in Mundhwa are mostly small and serve local businesses and professionals. Confirm the approved use, the parking and the access for staff and visitors, and compare with Magarpatta City and Kharadi if you need a business park address.", sale: "Buying an office in Mundhwa suits a small business that wants its own space close to east Pune's main areas. Check the title papers, the approved use, the carpet and built-up areas and any dues to the building, and ask whether a tenant occupies it." },
+      shop: { rent: "Shops along Mundhwa's main roads and shops on quieter lanes get very different footfall. Compare frontage, parking and the approved use, and visit at the hours you plan to trade before you agree the rent.", sale: "A shop purchase in Mundhwa depends on the road and the frontage. Ask who the current tenant is and what rent is paid, and check the approved use, signage rights, the tax record and the title papers before you pay a booking amount." },
+    },
+  },
+  "koregaon-park": {
+    hubs: ["Cafes, restaurants and offices within the locality", "Kalyani Nagar and Mundhwa, close by", "Koregaon Park Annexe, the neighbouring locality"],
+    local: {
+      flat: { rent: "Koregaon Park mixes apartments, bungalows, cafes and offices on tree-lined lanes close to the city centre. Many buildings are older, so the condition of the building, the lift, parking and the monthly maintenance matter more than the locality name, and the exact lane matters as much as the flat.", sale: "Many flats in Koregaon Park are in older buildings, so ask for the sale deed, the society's records, the latest tax receipts and any loan details before you pay a booking amount, and compare the price with similar flats on the same lane." },
+      office: { rent: "Boutique offices, studios and consulting rooms are common in Koregaon Park. Confirm the permitted use and any extra approval your business needs, ask about parking for staff and visitors on that lane, and agree the lock-in, the deposit and the yearly increase in writing.", sale: "Buying an office in Koregaon Park suits a professional firm or studio that wants a central address. Check the title papers, the approved use, the occupation certificate and dues to the building, and ask about any existing tenant." },
+      shop: { rent: "Cafes, restaurants and retail units are common in Koregaon Park, and many need extra approvals beyond the lease. Confirm the permitted use in writing, compare frontage and footfall on the lane, and visit at your trading hours.", sale: "A shop purchase in Koregaon Park depends on the lane and the approved use, especially for a cafe or restaurant. Ask who the tenant is, what rent is paid and when the agreement ends, and check the title papers and the tax record." },
+    },
+  },
+  "koregaon-park-annexe": {
+    hubs: ["Koregaon Park, the neighbouring locality", "Mundhwa, on the other side", "Small offices and shops along nearby roads"],
+    local: {
+      flat: { rent: "Koregaon Park Annexe is next to Koregaon Park on the side towards Mundhwa, and tenants who like the Koregaon Park address but want to compare another lane or building look here too. Compare the same size of flat on rent, parking and maintenance with Koregaon Park and Mundhwa, and test the approach road at your usual hour.", sale: "Buyers in Koregaon Park Annexe compare projects and resale flats against the neighbouring localities. Ask for the sale deed, society NOC, latest tax receipt and loan details for a resale flat, or the MahaRERA registration and possession date for a project." },
+      office: { rent: "Small offices and studios in Koregaon Park Annexe suit people who live and work nearby. Confirm the approved use, the parking and the access for staff and visitors, and compare the unit with space in Koregaon Park and Kalyani Nagar.", sale: "Buying an office in Koregaon Park Annexe suits a small business or professional that wants its own space on this side of the city. Check the title papers, the approved use, the occupation certificate and dues to the building." },
+      shop: { rent: "Shop footfall in Koregaon Park Annexe depends on the road the unit faces, so visit at your trading hours and compare frontage, parking and the permitted use before you agree the rent.", sale: "A shop purchase in Koregaon Park Annexe depends on the road and the current tenant. Ask what rent is paid and when the agreement ends, and check the approved use, signage rights and title papers." },
+    },
+  },
+};
+
 export function getAreaCopy(slug: PuneAreaSlug): AreaIntentCopy {
-  return AREA_COPY[slug] ?? deriveCopy(slug);
+  if (AREA_COPY[slug]) return AREA_COPY[slug]!;
+  const d = deriveCopy(slug);
+  const n = NEW_LOCAL[slug];
+  return n ? { ...d, hubs: n.hubs, local: n.local } : d;
 }
 
 const BHK_TEXT: Record<"1" | "2" | "3", { who: string; size: string }> = {
@@ -530,15 +673,17 @@ export function buildIntentPage(area: PuneAreaSlug, slug: IntentSlug) {
   const rentSale = mode === "rent" ? (kind === "commercial" ? "lease" : "rent") : "sale";
   const t = slug as TypeSlug;
 
-  const title =
-    slug === "flat-for-rent" ? `Flat for Rent in ${a}, Pune: 1, 2 and 3 BHK`
-    : slug === "flat-for-sale" ? `Flat for Sale in ${a}, Pune: Check Before You Buy`
+  const fit = (t: string) => (t.length > 60 ? t.split(": ")[0] : t);
+  const rawTitle =
+    slug === "flat-for-rent" ? `Flats for Rent in ${a}, Pune: 1, 2 and 3 BHK`
+    : slug === "flat-for-sale" ? `Flats for Sale in ${a}, Pune: Check Before You Buy`
     : slug === "office-for-rent" ? `Office Space for Rent in ${a}, Pune`
     : slug === "office-for-sale" ? `Office for Sale in ${a}, Pune: Buy Commercial Space`
     : slug === "shop-for-rent" ? `Shop for Rent in ${a}, Pune: Retail and Showroom`
     : slug === "shop-for-sale" ? `Shop for Sale in ${a}, Pune: Buy Retail Space`
     : isLease ? `Commercial Space for Lease in ${a}, Pune: Office, Shop`
     : `Commercial Space for Sale in ${a}, Pune: Office, Shop`;
+  const title = fit(rawTitle);
 
   const h1 = `${word.heading} for ${rentSale} in ${a}, Pune`;
   const description = `${word.heading} for ${rentSale} in ${copy.full}, Pune. Share size, budget and ${mode === "rent" ? "date" : "timeline"}, get matching options. MahaRERA registered. By appointment.`;

@@ -7,7 +7,7 @@ export const GOOGLE_REVIEW_URL = "https://g.page/r/CZf-0REHxazCEBM/review";
 export const INSTAGRAM_URL = "https://www.instagram.com/assetzpro";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/145467333/";
 /** Paste the public Google Maps link of the Business Profile here (the one that opens the listing, not the review link). It is added to the structured data once set. */
-export const GOOGLE_PROFILE_URL = "";
+export const GOOGLE_PROFILE_URL = "https://www.google.com/maps?cid=14027803573506670231";
 /** Search Console and Bing Webmaster ownership tokens. Paste only the token text (the content="..." value) once each tool shows it. Empty means no tag is added. */
 export const GOOGLE_SITE_VERIFICATION = "";
 export const BING_SITE_VERIFICATION = "";

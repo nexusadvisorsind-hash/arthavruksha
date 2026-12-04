@@ -11,7 +11,7 @@ import { RequirementBar } from "@/components/requirement-bar";
 import { Button } from "@/components/ui/button";
 import { PUNE_AREAS, type PuneAreaSlug } from "@/lib/pune-areas";
 import { PUNE_SOCIETIES } from "@/lib/pune-societies";
-import { INTENT_AREAS, INTENT_ORDER, INTENT_LABEL, buildIntentPage, parseIntent, type IntentSlug } from "@/lib/pune-intents";
+import { INTENT_AREAS, intentsFor, isIndexable, INTENT_LABEL, buildIntentPage, parseIntent, type IntentSlug } from "@/lib/pune-intents";
 import { distancesFrom } from "@/lib/pune-distances";
 import { factsFor } from "@/lib/area-facts";
 import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
@@ -19,12 +19,13 @@ import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
 type Params = { place: string; area: string; intent: string };
 
 export function generateStaticParams() {
-  return INTENT_AREAS.flatMap((area) => INTENT_ORDER.map((intent) => ({ place: "pune", area, intent })));
+  return INTENT_AREAS.flatMap((area) => intentsFor(area).map((intent) => ({ place: "pune", area, intent })));
 }
 export const dynamicParams = false;
 
 function load(p: Params) {
   if (p.place !== "pune" || !INTENT_AREAS.includes(p.area as PuneAreaSlug)) return null;
+  if (!intentsFor(p.area as PuneAreaSlug).includes(p.intent as IntentSlug)) return null;
   const page = buildIntentPage(p.area as PuneAreaSlug, p.intent as IntentSlug);
   return page ? { page, area: PUNE_AREAS[p.area as PuneAreaSlug] } : null;
 }
@@ -33,7 +34,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const p = await params;
   const d = load(p);
   if (!d) return {};
-  return pageMeta({ title: d.page.title, description: d.page.description, path: `/real-estate/pune/${p.area}/${p.intent}` });
+  const meta = pageMeta({ title: d.page.title, description: d.page.description, path: `/real-estate/pune/${p.area}/${p.intent}` });
+  return isIndexable(p.area as PuneAreaSlug, p.intent as IntentSlug) ? meta : { ...meta, robots: { index: false, follow: true } };
 }
 
 export default async function IntentPage({ params }: { params: Promise<Params> }) {
@@ -44,8 +46,8 @@ export default async function IntentPage({ params }: { params: Promise<Params> }
   const path = `/real-estate/pune/${p.area}/${p.intent}`;
   const areaPath = `/real-estate/pune/${p.area}`;
   const societies = PUNE_SOCIETIES[p.area as PuneAreaSlug] ?? [];
-  const sibling = INTENT_ORDER.filter((s) => s !== p.intent);
-  const otherAreas = INTENT_AREAS.filter((s) => s !== p.area);
+  const sibling = intentsFor(p.area as PuneAreaSlug).filter((s) => s !== p.intent);
+  const otherAreas = INTENT_AREAS.filter((s) => s !== p.area && intentsFor(s).includes(p.intent as IntentSlug));
   const typeWord = page.typeWord;
   const intentLabel = INTENT_LABEL[p.intent as IntentSlug].toLowerCase();
   const dist = distancesFrom(p.area as PuneAreaSlug);

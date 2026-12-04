@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { PUNE_AREAS, PUNE_AREA_ORDER, type PuneAreaSlug } from "@/lib/pune-areas";
 import { PUNE_SOCIETIES } from "@/lib/pune-societies";
 import { BHK_COPY } from "@/lib/pune-bhk";
-import { INTENT_AREAS, INTENT_ORDER, INTENT_LABEL } from "@/lib/pune-intents";
+import { INTENT_AREAS, intentsFor, INTENT_LABEL } from "@/lib/pune-intents";
 import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/contact";
 
 /** Guides linked from every Pune area page, so each article is reachable from the places it helps with. */
@@ -171,7 +171,7 @@ export default async function PuneAreaPage({ params }: { params: Promise<Params>
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="font-heading font-bold text-2xl md:text-3xl text-primary mb-4">Search by type in {a.name}</h2>
             <ul className="grid sm:grid-cols-2 gap-x-6">
-              {INTENT_ORDER.map((i) => (
+              {intentsFor(a.slug as PuneAreaSlug).map((i) => (
                 <li key={i}>
                   <Link href={`${path}/${i}`} className="inline-flex min-h-11 items-center font-body text-primary underline hover:text-secondary">
                     {INTENT_LABEL[i]} in {a.name}

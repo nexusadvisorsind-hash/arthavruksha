@@ -22,6 +22,8 @@ const known = new Set(paths);
 const titles = new Map();
 const descs = new Map();
 const pages = {};
+const live = new Map(); // pages that exist but are kept out of the sitemap on purpose (noindex)
+const exists = async (href) => { if (!live.has(href)) { const r = await get(href); live.set(href, r); } return live.get(href); };
 
 for (const path of paths) {
   const { status, body: html } = await get(path);
@@ -66,7 +68,7 @@ for (const path of paths) {
   for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
     const href = m[1].replace(/\/$/, "") || "/";
     if (/\.(png|svg|ico|jpg|webp|txt|xml|css|js)$/.test(href) || href.startsWith("/_next") || href === "/admin" || href.startsWith("/api")) continue;
-    if (!known.has(href)) err(path, `link to unknown page ${href}`);
+    if (!known.has(href)) { const r = await exists(href); if (r.status !== 200) err(path, `link to unknown page ${href}`); }
   }
 }
 
@@ -74,7 +76,11 @@ for (const path of paths) {
 const rows = [];
 for (const [kw, path] of keywords) {
   const html = pages[path];
-  if (!html) { err(path, `keyword page missing for "${kw}"`); continue; }
+  if (!html) {
+    const r = await exists(path);
+    if (r.status === 200 && /<meta name="robots" content="noindex/.test(r.body)) continue; // live for visitors, deliberately not offered to Google
+    err(path, `keyword page missing for "${kw}"`); continue;
+  }
   const lc = (s) => s.toLowerCase();
   const title = (html.match(/<title>([^<]*)<\/title>/) ?? [])[1] ?? "";
   const h1 = strip((html.match(/<h1[\s\S]*?<\/h1>/) ?? [""])[0]);

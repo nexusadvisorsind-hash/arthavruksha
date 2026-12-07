@@ -55,7 +55,7 @@ export const PAGE_DATES: Record<string, string> = {
   "/": "2026-11-16",
   "/mutual-funds": "2026-11-27",
   "/real-estate": "2026-11-27",
-  "/real-estate/pune": "2026-11-27",
+  "/real-estate/pune": "2026-12-07",
   "/real-estate/ahmedabad": "2026-11-15",
   "/real-estate/pune/amanora": "2026-11-27",
   "/real-estate/pune/magarpatta": "2026-11-27",

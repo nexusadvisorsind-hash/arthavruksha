@@ -255,6 +255,9 @@ export default function AboutUs() {
               </li>
             ))}
           </ul>
+          <p className="font-body text-sm text-foreground-muted mt-6 measure">
+            Assetzpro Services is based in Pune and Ahmedabad. It is not affiliated with Assetz Property Group or any other company with a similar name.
+          </p>
         </div>
       </section>
 

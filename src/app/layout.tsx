@@ -111,6 +111,9 @@ const organizationJsonLd = {
   "@type": ["FinancialService", "RealEstateAgent"],
   "@id": `${siteUrl}/#organization`,
   name: "Assetzpro Services",
+  alternateName: ["Assetzpro", "Assetz Pro Services"],
+  disambiguatingDescription:
+    "Assetzpro Services is a Pune and Ahmedabad firm of individually registered professionals. It is not affiliated with Assetz Property Group or any other company with a similar name.",
   description:
     "Mutual Fund Distribution, Real Estate Broking, Insurance facilitation and Loan/DSA services across Maharashtra & Gujarat, India, delivered by individually AMFI, MahaRERA & GujRERA registered professionals.",
   url: siteUrl,

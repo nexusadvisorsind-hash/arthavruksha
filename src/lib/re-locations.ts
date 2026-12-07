@@ -34,7 +34,7 @@ export const PLACES: Record<PlaceSlug, Place> = {
     name: "Pune",
     state: "Maharashtra",
     authority: "MahaRERA",
-    seoTitle: "Flats for Rent, Lease, Buy & Sell in Pune",
+    seoTitle: "Property Dealer in Pune: Flats for Rent, Lease, Buy, Sell",
     description:
       "Flats, shops and offices for rent, lease, buy and sell in Pune: Kharadi, Magarpatta, Amanora, Koregaon Park, Kalyani Nagar, Viman Nagar, Mundhwa and more.",
     h1: "Flats, shops and offices for rent, lease, buy and sell in Pune",

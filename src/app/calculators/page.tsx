@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OfficialSources } from "@/components/seo/official-sources";
 import { pageMeta, SITE_URL, formatDate, PAGE_DATES } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ShortAnswer } from "@/components/seo/short-answer";
@@ -72,6 +73,7 @@ export default function Calculators() {
       </section>
       <FaqSection faqs={faqs} />
       <RelatedGuides items={related} />
+      <OfficialSources keys={["rbi", "amfi", "sebi", "irdai", "it"]} />
     </>
   );
 }

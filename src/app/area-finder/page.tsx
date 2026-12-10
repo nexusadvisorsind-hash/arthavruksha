@@ -1,4 +1,5 @@
 import { pageMeta, breadcrumbLd, webPageLd, formatDate, PAGE_DATES } from "@/lib/seo";
+import { OfficialSources } from "@/components/seo/official-sources";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ShortAnswer } from "@/components/seo/short-answer";
 import { FaqSection } from "@/components/seo/faq-section";
@@ -72,6 +73,7 @@ export default function AreaFinder() {
       </section>
       <FaqSection faqs={faqs} />
       <RelatedGuides items={related} />
+      <OfficialSources keys={["maharera", "gujrera", "rbi"]} />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { pageMeta, breadcrumbLd, formatDate, PAGE_DATES } from "@/lib/seo";
+import { OfficialSources } from "@/components/seo/official-sources";
 import { ShortAnswer } from "@/components/seo/short-answer";
 import { JsonLd } from "@/components/seo/json-ld";
 import { TopicGuides } from "@/components/seo/topic-guides";
@@ -272,6 +273,7 @@ export default function AboutUs() {
           <div><Button asChild variant="gold" size="lg"><Link href="/contact">Contact <ArrowRight className="ml-2 h-5 w-5" /></Link></Button></div>
         </div>
       </section>
+      <OfficialSources keys={["amfi", "irdai", "maharera", "gujrera"]} />
     </>
   );
 }

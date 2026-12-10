@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OfficialSources } from "@/components/seo/official-sources";
 import { pageMeta, breadcrumbLd, webPageLd, formatDate, PAGE_DATES } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ShortAnswer } from "@/components/seo/short-answer";
@@ -131,6 +132,7 @@ export default function Page() {
         { href: "/area-finder/ahmedabad", title: "Rent in Ahmedabad by area", note: "All 21 Ahmedabad areas with rent, price and commute minutes." },
         { href: "/blog/renting-a-flat-pune-ahmedabad-checklist", title: "Renting a flat checklist", note: "What to check before you rent in either city." },
       ]} />
+      <OfficialSources keys={["maharera", "gujrera"]} />
     </>
   );
 }

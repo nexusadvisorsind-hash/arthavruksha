@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OfficialSources } from "@/components/seo/official-sources";
 import { AREAS, HUBS, HOME_SQFT, DATA_AS_OF, type AreaRow, type City } from "@/lib/lifemove/data";
 import { emiFor, LOAN_ASSUMPTIONS } from "@/lib/lifemove/score";
 import { inr, rs, rentRange } from "@/lib/lifemove/city-facts";
@@ -181,6 +182,7 @@ export function AreaDeepGuide(props: {
 
       <FaqSection faqs={faqs} />
       <RelatedGuides items={related} />
+      <OfficialSources keys={city === "Pune" ? ["maharera", "rbi"] : ["gujrera", "rbi"]} />
     </>
   );
 }

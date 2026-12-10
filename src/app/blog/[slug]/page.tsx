@@ -6,6 +6,7 @@ import { blogPosts, getPostBySlug, type BlogPost } from "@/lib/blog-posts";
 import { pageMeta, isoDate, SITE_URL, breadcrumbLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { FaqSection } from "@/components/seo/faq-section";
+import { OfficialSources, type SourceKey } from "@/components/seo/official-sources";
 import { BLOG_FAQS } from "@/lib/blog-faqs";
 import { ArrowRight, ArrowLeft, Clock, Calendar } from "lucide-react";
 
@@ -62,6 +63,22 @@ export async function generateMetadata({ params }: BlogPostParams) {
 }
 
 /** Named author by category, from the registrations each person holds. Categories without a matching named professional stay with the firm. */
+/** Regulator links shown at the foot of each post, chosen by category and by the city in the slug. */
+function sourcesFor(post: BlogPost): SourceKey[] {
+  const slug = post.slug;
+  switch (post.category) {
+    case "Mutual Funds": return ["amfi", "sebi", "scores", ...(/elss|tax/.test(slug) ? (["it"] as SourceKey[]) : [])];
+    case "Insurance": return ["irdai", "bima"];
+    case "Loans": return ["rbi", "cibil"];
+    case "Real Estate": {
+      const guj = /ahmedabad|gift|bopal|shela|dholera|gujarat/.test(slug);
+      const mah = /pune|amanora|magarpatta|kharadi|hadapsar|mundhwa|maharashtra/.test(slug) || !guj;
+      return [...(mah ? (["maharera"] as SourceKey[]) : []), ...(guj ? (["gujrera"] as SourceKey[]) : []), ...(/dholera/.test(slug) ? (["dholera"] as SourceKey[]) : [])];
+    }
+    default: return ["sebi", "rbi", "irdai"];
+  }
+}
+
 const AUTHORS: Partial<Record<BlogPost["category"], { name: string; credential: string }>> = {
   "Mutual Funds": { name: "Anup Vatyani", credential: "AMFI-registered Mutual Fund Distributor, ARN 106715" },
   "Real Estate": { name: "Pavan Vatyani", credential: "MahaRERA registered agent, A52100037796" },
@@ -194,6 +211,8 @@ export default async function BlogPost({ params }: BlogPostParams) {
         </div>
         </div>
       </article>
+
+      <OfficialSources keys={sourcesFor(post)} />
 
       {faqs && <FaqSection faqs={faqs} heading="Common questions about this topic" />}
 

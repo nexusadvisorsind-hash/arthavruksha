@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OfficialSources } from "@/components/seo/official-sources";
 import { type City, HOME_SQFT, AREAS, HUBS } from "@/lib/lifemove/data";
 import { cityFacts, zonesOf, rentRange, inr, rs } from "@/lib/lifemove/city-facts";
 import { breadcrumbLd, webPageLd, formatDate, PAGE_DATES } from "@/lib/seo";
@@ -174,6 +175,7 @@ export function AreaCityGuide({ city, path, intro, related }: { city: City; path
 
       <FaqSection faqs={faqs} />
       <RelatedGuides items={related} />
+      <OfficialSources keys={city === "Pune" ? ["maharera", "rbi"] : ["gujrera", "rbi"]} />
     </>
   );
 }

@@ -30,7 +30,7 @@ import {
 } from "lucide-react";
 
 export const metadata = pageMeta({
-  title: 'Home Loan & Loan Against Property Agent in Pune, Ahmedabad',
+  title: 'Home Loan and LAP Agent in Pune, Ahmedabad',
   description: 'Empanelled loan DSA in Pune and Ahmedabad comparing home loan, loan against property, business and personal loan offers across banks and NBFCs. Free EMI calculators.',
   path: '/loans',
 });

@@ -258,6 +258,9 @@ export default function RealEstate() {
           <p className="font-body text-foreground-muted measure">A quick estimate of the home loan you could qualify for, based on income and existing obligations. Lenders decide the final amount.</p>
         </div>
         <HomeLoanEligibilityCalculator />
+        <p className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 font-body text-foreground-muted">
+          Moving for work and not sure where to live? Try the <Link href="/area-finder" className="font-semibold text-secondary underline">Pune and Ahmedabad area finder</Link>.
+        </p>
       </section>
 
       <section id="how-it-works" className="py-16 md:py-24 bg-surface">

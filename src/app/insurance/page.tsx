@@ -30,7 +30,7 @@ import { ScrollTimeline } from "@/components/scroll-timeline";
 
 export const metadata = pageMeta({
   title: 'Insurance Agent in Pune & Ahmedabad: Term, Health, Motor',
-  description: 'IRDAI-registered insurance agent in Pune and Ahmedabad for term, life, health, motor and business insurance. Compare insurers and estimate the cover you need.',
+  description: 'IRDAI-registered insurance agent in Pune and Ahmedabad for term, life, health, motor and business insurance, with a free calculator for the cover you need.',
   path: '/insurance',
 });
 

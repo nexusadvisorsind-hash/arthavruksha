@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { blogPosts, getPostBySlug } from "@/lib/blog-posts";
+import { blogPosts, getPostBySlug, type BlogPost } from "@/lib/blog-posts";
 import { pageMeta, isoDate, SITE_URL, breadcrumbLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { FaqSection } from "@/components/seo/faq-section";
@@ -61,6 +61,18 @@ export async function generateMetadata({ params }: BlogPostParams) {
   return pageMeta({ title: post.seoTitle ?? (post.title.length + 16 <= 62 ? `${post.title} | Assetzpro` : post.title), description: post.excerpt, path: `/blog/${post.slug}`, type: "article" });
 }
 
+/** Named author by category, from the registrations each person holds. Categories without a matching named professional stay with the firm. */
+const AUTHORS: Partial<Record<BlogPost["category"], { name: string; credential: string }>> = {
+  "Mutual Funds": { name: "Anup Vatyani", credential: "AMFI-registered Mutual Fund Distributor, ARN 106715" },
+  "Real Estate": { name: "Pavan Vatyani", credential: "MahaRERA registered agent, A52100037796" },
+  Insurance: { name: "Menka Motwani", credential: "IRDAI individual insurance agent" },
+};
+/** Posts that were substantively rewritten after their first date. */
+const UPDATED: Record<string, { iso: string; label: string }> = {
+  "how-to-check-rera-registration-maharashtra-gujarat": { iso: "2026-12-07", label: "7 December 2026" },
+  "leave-and-license-agreement-pune-explained": { iso: "2026-12-07", label: "7 December 2026" },
+};
+
 export default async function BlogPost({ params }: BlogPostParams) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
@@ -71,19 +83,23 @@ export default async function BlogPost({ params }: BlogPostParams) {
   const faqs = BLOG_FAQS[post.slug];
   const wordCount = post.sections.reduce((n, sec) => n + sec.body.join(" ").split(/\s+/).length, 0);
 
+  const author = AUTHORS[post.category];
+  const updated = UPDATED[post.slug];
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
     description: post.excerpt,
     datePublished: isoDate(post.date),
-    dateModified: isoDate(post.date),
+    dateModified: UPDATED[post.slug]?.iso ?? isoDate(post.date),
     articleSection: post.category,
     wordCount,
     inLanguage: "en-IN",
     image: `${SITE_URL}/og-image.png`,
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-    author: { "@type": "Organization", name: "Assetzpro Services", url: SITE_URL },
+    author: author
+      ? { "@type": "Person", name: author.name, url: `${SITE_URL}/about-us`, jobTitle: author.credential, worksFor: { "@id": `${SITE_URL}/#organization` } }
+      : { "@type": "Organization", name: "Assetzpro Services", url: SITE_URL },
     publisher: {
       "@type": "Organization",
       name: "Assetzpro Services",
@@ -110,9 +126,10 @@ export default async function BlogPost({ params }: BlogPostParams) {
           </span>
           <h1 className="font-heading font-bold text-3xl md:text-4xl leading-tight mb-6">{post.title}</h1>
           <div className="flex items-center gap-5 font-body text-sm text-primary-foreground/80">
-            <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" /> {post.date}</span>
+            <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" /> {updated ? `Updated ${updated.label}` : post.date}</span>
             <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" /> {post.readTime}</span>
           </div>
+          {author && <p className="font-body text-sm text-primary-foreground/80 mt-3">By {author.name}, {author.credential}</p>}
         </div>
       </section>
 

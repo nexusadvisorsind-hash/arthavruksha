@@ -52,7 +52,7 @@ export const moreBlogPosts: BlogPost[] = [
     slug: "motor-insurance-renewal-what-to-check",
     category: "Insurance",
     title: "Car and Bike Insurance Renewal: What to Check Before You Pay",
-    excerpt: "Renewing motor insurance is quick online, but a cheaper quote is not always the same cover. Here is what to compare: own damage, third party, add-ons and the claim record.",
+    excerpt: "Renewing motor insurance is quick online, but a cheaper quote is not always the same cover. Here is what to compare first. Here is what to compare: own damage, third party, add-ons and the claim record.",
     readTime: "5 min read",
     date: "November 2026",
     links: [
@@ -98,7 +98,7 @@ export const moreBlogPosts: BlogPost[] = [
     slug: "home-loan-balance-transfer-explained",
     category: "Loans",
     title: "Home Loan Balance Transfer: How It Works and When It Helps",
-    excerpt: "Moving your home loan to another lender can lower your interest, but it has costs and a process. Here is how a balance transfer works and how to check whether it pays off.",
+    excerpt: "Moving your home loan to another lender can lower your interest, but it has costs and a process. Here is how to weigh it. Here is how a balance transfer works and how to check whether it pays off.",
     readTime: "5 min read",
     date: "November 2026",
     links: [
@@ -207,7 +207,7 @@ export const moreBlogPosts: BlogPost[] = [
     category: "Real Estate",
     title: "Property Dealer Near Me: How to Check an Agent Is RERA Registered",
     seoTitle: "Property Dealer Near Me: Check RERA Registration | Assetzpro",
-    excerpt: "Before you work with a property dealer in Pune or Ahmedabad, check the agent's registration. Here is how to look it up on MahaRERA or GujRERA, and what else to ask.",
+    excerpt: "Before you work with a property dealer in Pune or Ahmedabad, check the agent's registration. Here is how, step by step. Here is how to look it up on MahaRERA or GujRERA, and what else to ask.",
     readTime: "5 min read",
     date: "November 2026",
     links: [
@@ -251,7 +251,7 @@ export const moreBlogPosts: BlogPost[] = [
     slug: "gift-city-funds-what-they-are-where-to-read-more",
     category: "Mutual Funds",
     title: "GIFT City Funds: What They Are and Where to Read More",
-    excerpt: "GIFT City funds are set up in India's International Financial Services Centre and regulated by IFSCA. Here is what they are, who may be able to invest and where to read the details.",
+    excerpt: "GIFT City funds are set up in India's International Financial Services Centre and regulated by IFSCA. Start with the official sources. Here is what they are, who may be able to invest and where to read the details.",
     readTime: "3 min read",
     date: "November 2026",
     links: [

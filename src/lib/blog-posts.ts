@@ -352,7 +352,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         body: [
-          "Starting a Systematic Investment Plan is one of the best financial decisions a young earner can make. But the same handful of mistakes appear again and again with first-time investors — and they're easy to avoid once you know what to look for.",
+          "The short answer: the five usual first-SIP mistakes are stopping when the market dips, chasing last year's winning fund, investing without a goal, ignoring asset allocation as you age, and overlooking taxes and exit loads. Each is avoidable with a little planning. Starting a Systematic Investment Plan is one of the best financial decisions a young earner can make. But the same handful of mistakes appear again and again with first-time investors — and they're easy to avoid once you know what to look for.",
         ],
       },
       {
@@ -405,7 +405,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         body: [
-          "If you've looked at property listings recently, you've probably seen a RERA registration number quoted alongside the price. Most buyers know it's \"important\" without knowing exactly why. Here's what it actually means for you.",
+          "The short answer: RERA requires most projects to be registered with MahaRERA in Maharashtra or GujRERA in Gujarat before they are advertised or sold, and 70% of buyer payments must go into a project escrow account. A registration number helps, but it does not cover everything, so check the project yourself. If you've looked at property listings recently, you've probably seen a RERA registration number quoted alongside the price. Most buyers know it's \"important\" without knowing exactly why. Here's what it actually means for you.",
         ],
       },
       {
@@ -451,7 +451,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         body: [
-          "This is one of the questions asked most often about insurance. Both policy types protect your family financially if something happens to you — but they work very differently, and the right choice depends on your goals, not on which one earns an agent a bigger commission.",
+          "The short answer: a term plan is pure protection at a low premium and pays only if you pass away during the term; a whole life or endowment policy adds a savings element at a much higher premium. Which suits you depends on your goals and your family's needs. This is one of the questions asked most often about insurance. Both policy types protect your family financially if something happens to you — but they work very differently, and the right choice depends on your goals, not on which one earns an agent a bigger commission.",
         ],
       },
       {
@@ -497,7 +497,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         body: [
-          "A rejected loan application doesn't just cost you time — it can also show up on your credit report and make your next application harder. Most rejections come down to a handful of fixable issues. Here's how to walk in prepared.",
+          "The short answer: most loan rejections come from fixable issues, namely a low credit score, EMIs that are too high against income, incomplete documents, and applying to many lenders at once. Sorting these out before you apply improves your chances. A rejected loan application doesn't just cost you time — it can also show up on your credit report and make your next application harder. Most rejections come down to a handful of fixable issues. Here's how to walk in prepared.",
         ],
       },
       {
@@ -544,7 +544,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         body: [
-          "It's completely normal to have a different person handling your investments, your property search, your insurance, and your loans. It is also one reason why many people end up with financial decisions that do not work well together.",
+          "The short answer: when your property, investments, insurance and loans are handled by separate people, none of them sees the full picture, and the decisions can clash. One team that sees all four can spot those clashes early. It's completely normal to have a different person handling your investments, your property search, your insurance, and your loans. It is also one reason why many people end up with financial decisions that do not work well together.",
         ],
       },
       {

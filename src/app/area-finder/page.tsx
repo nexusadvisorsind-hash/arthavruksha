@@ -8,7 +8,7 @@ import Link from "next/link";
 import { SITE_URL } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Where to Live in Pune or Ahmedabad: Free Area Finder | Assetzpro",
+  title: "Where to Live in Pune or Ahmedabad: Area Finder | Assetzpro",
   description: "Answer a few quick questions and see three Pune or Ahmedabad areas that fit your workplace, rent budget and lifestyle, with indicative price and rent ranges.",
   path: "/area-finder",
 });

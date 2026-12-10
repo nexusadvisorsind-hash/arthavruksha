@@ -30,7 +30,7 @@ export function InPageNav({ items }: { items: Item[] }) {
             key={i.id}
             href={`#${i.id}`}
             aria-current={active === i.id ? "true" : undefined}
-            className={`whitespace-nowrap rounded-full px-3.5 py-1.5 font-body text-sm font-medium transition-colors ${
+            className={`whitespace-nowrap rounded-full inline-flex items-center min-h-11 px-4 font-body text-sm font-medium transition-colors ${
               active === i.id ? "bg-primary text-primary-foreground" : "text-foreground-muted hover:text-primary hover:bg-surface"
             }`}
           >

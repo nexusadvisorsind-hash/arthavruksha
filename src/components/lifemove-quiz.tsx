@@ -213,14 +213,14 @@ export function LifeMoveQuiz() {
 
         {done && (
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start">
-            <div className="space-y-8">
-              <div>
+            <div className="flex flex-col gap-8">
+              <div className="order-1">
                 <h2 className="font-heading text-2xl font-semibold text-primary">Your three closest fits in {a.city}</h2>
                 <p className="font-body text-sm text-muted-foreground mt-1">Match score is an Assetzpro 0 to 100 estimate from commute time, rent fit, lifestyle and traffic. You weigh commute {PRIORITY_WEIGHTS[a.priority].commute} and rent {PRIORITY_WEIGHTS[a.priority].budget}.</p>
                 <p className="font-body text-xs text-muted-foreground mt-2 rounded-lg bg-secondary/10 px-3 py-2">{EDU_NOTE}</p>
               </div>
 
-              <details open className="rounded-xl bg-secondary/10 p-4">
+              <details open className="rounded-xl bg-secondary/10 p-4 order-3 lg:order-2">
                 <summary className="font-heading text-base font-semibold text-primary cursor-pointer">Try different answers</summary>
                 <div className="mt-4 space-y-5">
                   <div>
@@ -254,7 +254,7 @@ export function LifeMoveQuiz() {
                 </div>
               </details>
 
-              <ol className="space-y-5">
+              <ol className="space-y-5 order-2 lg:order-3">
                 {results.map((r, i) => (
                   <li key={r.area.area} className={`rounded-xl p-5 border ${i === 0 ? "border-2 border-[#c9a227]" : "border-border"}`}>
                     <div className="flex items-start justify-between gap-4">
@@ -284,7 +284,7 @@ export function LifeMoveQuiz() {
               </ol>
 
               {verdict && (
-                <div className="rounded-xl bg-secondary/10 p-5">
+                <div className="rounded-xl bg-secondary/10 p-5 order-4">
                   <h3 className="font-heading text-lg font-semibold text-primary">Rent or buy: {verdict.verdict} ({verdict.readiness}/100)</h3>
                   <p className="font-body text-xs text-muted-foreground mt-1">{EDU_NOTE}</p>
                   <ul className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1 font-body text-xs text-muted-foreground">{verdict.parts.map((p) => <li key={p.label}>{p.label}: {p.got}/{p.of}</li>)}</ul>
@@ -293,7 +293,7 @@ export function LifeMoveQuiz() {
                 </div>
               )}
 
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-3 order-5">
                 <Button asChild>
                   <a href={whatsappLink(summary())} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { source: "lifemove" })}>
                     <MessageCircle className="w-4 h-4 mr-1" aria-hidden="true" />Talk to us on WhatsApp
@@ -302,7 +302,7 @@ export function LifeMoveQuiz() {
                 <Button type="button" variant="outline" onClick={() => { setStep(0); setA(initial); }}>Start again</Button>
               </div>
 
-              <p className="font-body text-xs text-muted-foreground">
+              <p className="font-body text-xs text-muted-foreground order-6">
                 Indicative asking prices and rents from public portals, checked {DATA_AS_OF}. Commute times are Google Maps typical-traffic midpoints (weekday 9:30 am) and vary by route and hour. Nothing you enter is stored.
               </p>
             </div>

@@ -2,8 +2,8 @@ import { pageMeta } from "@/lib/seo";
 import { AreaCityGuide } from "@/components/area-city-guide";
 
 export const metadata = pageMeta({
-  title: "Areas to Live in Pune: Rent and Commute Guide | Assetzpro",
-  description: "Compare 31 Pune areas by 2BHK rent, price per sq ft, traffic and minutes to Hinjewadi, Kharadi, Magarpatta, Central Pune and PCMC. Checked 9 December 2026.",
+  title: "Rent in Pune by Area: 2BHK Rent and Commute Guide | Assetzpro",
+  description: "Rent in Pune by area: compare 31 areas by 2BHK rent, price per sq ft, traffic and minutes to Hinjewadi, Kharadi, Magarpatta, Central Pune and PCMC. Checked 9 December 2026.",
   path: "/area-finder/pune",
 });
 

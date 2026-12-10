@@ -2,8 +2,8 @@ import { pageMeta } from "@/lib/seo";
 import { AreaCityGuide } from "@/components/area-city-guide";
 
 export const metadata = pageMeta({
-  title: "Areas to Live in Ahmedabad: Rent and Commute Guide | Assetzpro",
-  description: "Compare 21 Ahmedabad areas by 2BHK rent, price per sq ft, traffic and minutes to GIFT City, Prahlad Nagar, Gandhinagar, Thaltej and CG Road. Checked 9 December 2026.",
+  title: "Rent in Ahmedabad by Area: 2BHK Rent and Commute | Assetzpro",
+  description: "Rent in Ahmedabad by area: compare 21 areas by 2BHK rent, price per sq ft, traffic and minutes to GIFT City, Prahlad Nagar, Gandhinagar, Thaltej and CG Road. Checked 9 December 2026.",
   path: "/area-finder/ahmedabad",
 });
 

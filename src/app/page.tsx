@@ -68,7 +68,7 @@ export default function Home() {
     <>
       <JsonLd data={webPageLd({ path: "/", name: "Property, Mutual Funds, Insurance & Loans in Pune and Ahmedabad", description: homeShort })} />
       <section className="hero-home text-primary-foreground overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12 md:pt-20 md:pb-16 grid md:grid-cols-[1.05fr_0.95fr] gap-10 items-center">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 md:pt-20 md:pb-16 grid md:grid-cols-[1.05fr_0.95fr] gap-6 md:gap-10 items-center">
           <div>
             <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-[3.4rem] leading-[1.1] mb-6">
               Build with confidence. Protect with care. Grow with clarity.

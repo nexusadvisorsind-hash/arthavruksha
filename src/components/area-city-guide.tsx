@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { type City, HOME_SQFT } from "@/lib/lifemove/data";
+import { type City, HOME_SQFT, AREAS, HUBS } from "@/lib/lifemove/data";
 import { cityFacts, zonesOf, rentRange, inr, rs } from "@/lib/lifemove/city-facts";
 import { breadcrumbLd, webPageLd, formatDate, PAGE_DATES } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -21,6 +21,15 @@ export function AreaCityGuide({ city, path, intro, related }: { city: City; path
 
   const short = `${f.count} ${city} areas compared on 2BHK asking rent, price per sq ft, traffic and weekday-morning minutes to ${list(f.hubs)}. Typical 2BHK rent runs from ${rentRange(f.cheapest)} in ${f.cheapest.area} to ${rentRange(f.dearest)} in ${f.dearest.area}. Indicative ranges from public portals, checked ${f.asOf}. For education only.`;
 
+  // Areas that are themselves a workplace area (e.g. Hinjewadi, Kharadi): travel time to every workplace area.
+  const hubRows = HUBS[city]
+    .map((h) => AREAS.find((a) => a.city === city && (a.area === h || a.area.startsWith(h))))
+    .filter((a): a is NonNullable<typeof a> => Boolean(a));
+  const pairA = hubRows[0];
+  const pairB = hubRows.find((r) => r !== pairA && pairA.commute[HUBS[city].findIndex((h) => r.area === h || r.area.startsWith(h))] > 15);
+  const pairIdx = pairB ? HUBS[city].findIndex((h) => pairB.area === h || pairB.area.startsWith(h)) : -1;
+  const pairIdxA = pairA ? HUBS[city].findIndex((h) => pairA.area === h || pairA.area.startsWith(h)) : -1;
+
   const faqs: Faq[] = [
     {
       q: `How much is the rent for a 2BHK in ${city}?`,
@@ -31,7 +40,7 @@ export function AreaCityGuide({ city, path, intro, related }: { city: City; path
       a: `By Google Maps typical-traffic times (Thursday 9:30 am, December 2026), the closest are ${list(first.areas.map((a) => `${a.area} (${a.commute[0]} min, 2BHK ${rentRange(a)})`))}. Commute times are midpoints of Maps ranges and change with the route and the hour.`,
     },
     {
-      q: `Which are the best areas to live in ${city}?`,
+      q: `Which areas of ${city} are good to live in?`,
       a: `It depends on where you work, your rent budget and the feel you want. For ${first.hub}, ${list(first.areas.slice(0, 3).map((a) => a.area))} give the shortest commutes. For ${second.hub}, ${list(second.areas.slice(0, 3).map((a) => a.area))} do. The free area finder ranks all ${f.count} areas against your own answers.`,
     },
     {
@@ -42,20 +51,26 @@ export function AreaCityGuide({ city, path, intro, related }: { city: City; path
       q: `Is it cheaper to rent or buy in ${city}?`,
       a: `On the finder's assumptions (a ${HOME_SQFT[city].toLocaleString("en-IN")} sq ft home at the middle of the asking price range, 20% down, a ${9}% loan over 20 years), the monthly EMI comes to roughly ${f.emiLow.toFixed(1)} to ${f.emiHigh.toFixed(1)} times the typical rent, before about 7% buying costs. That shows what each costs per month, not whether buying is the better choice for you.`,
     },
+    ...(pairA && pairB && pairIdx >= 0 && pairIdxA >= 0
+      ? [{
+          q: `How long does it take to travel from ${pairA.area} to ${pairB.area}?`,
+          a: `By Google Maps typical-traffic times on a weekday at 9:30 am (checked ${f.asOf}), about ${pairA.commute[pairIdx]} minutes from ${pairA.area} to ${pairB.area}, and about ${pairB.commute[pairIdxA]} minutes the other way. Times are midpoints of Maps ranges and vary by route and hour.`,
+        }]
+      : []),
     {
       q: "How current are these figures?",
       a: `They are indicative asking prices and rents from public property portals, checked ${f.asOf}. ${f.thin} of the ${f.count} areas have thinner rent data and are marked that way${f.verifying.length ? `; ${list(f.verifying.map((a) => a.area))} are being verified locally` : ""}. Nothing here is an offer, a valuation or advice.`,
     },
   ];
 
-  const name = `Areas to live in ${city}`;
+  const name = `Rent in ${city} by area`;
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Area finder", path: "/area-finder" }, { name: city, path }])} />
       <JsonLd data={webPageLd({ path, name, description: short })} />
       <section className="hero-navy text-primary-foreground">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 md:pt-24 md:pb-20">
-          <h1 className="font-heading font-bold text-4xl md:text-6xl leading-[1.08] mb-6 max-w-3xl">Areas to live in {city}: rent, price and commute</h1>
+          <h1 className="font-heading font-bold text-4xl md:text-6xl leading-[1.08] mb-6 max-w-3xl">Rent in {city} by area: 2BHK rent, price and commute</h1>
           <p className="font-body text-lg text-primary-foreground/85 leading-relaxed measure">{intro}</p>
         </div>
       </section>
@@ -103,6 +118,29 @@ export function AreaCityGuide({ city, path, intro, related }: { city: City; path
           ))}
         </div>
       </section>
+
+      {hubRows.length >= 2 && (
+        <section className="py-12 md:py-16">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="font-heading font-bold text-3xl text-primary mb-3">Travel time between {city}&apos;s workplace areas</h2>
+            <p className="font-body text-foreground-muted leading-relaxed measure mb-6">Road minutes from each workplace area down the side to each workplace area across the top, on a weekday at 9:30 am. Google Maps typical-traffic midpoints.</p>
+            <div className="overflow-x-auto rounded-2xl border border-border">
+              <table className="w-full min-w-[34rem] text-left font-body text-sm">
+                <caption className="sr-only">Minutes between {city} workplace areas</caption>
+                <thead className="bg-muted text-primary"><tr><th scope="col" className="p-3 font-semibold">From</th>{HUBS[city].map((h) => <th key={h} scope="col" className="p-3 font-semibold">To {h}</th>)}</tr></thead>
+                <tbody>
+                  {hubRows.map((r) => (
+                    <tr key={r.area} className="border-t border-border">
+                      <th scope="row" className="p-3 font-semibold text-primary">{r.area}</th>
+                      {r.commute.map((m, i) => <td key={i} className="p-3 text-foreground-muted">{m} min</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="py-12 md:py-16 bg-muted">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

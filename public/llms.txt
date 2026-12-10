@@ -21,6 +21,9 @@
 - [Area finder: where to live in Pune or Ahmedabad](https://assetzpro.com/area-finder): free tool ranking 52 areas by workplace, rent budget, commute and lifestyle; indicative asking ranges, education only.
 - [Areas to live in Pune](https://assetzpro.com/area-finder/pune): 31 areas with 2BHK rent, price per sq ft, traffic and commute minutes.
 - [Areas to live in Ahmedabad](https://assetzpro.com/area-finder/ahmedabad): 21 areas with 2BHK rent, price per sq ft, traffic and commute minutes.
+- [Living in Kharadi, Pune](https://assetzpro.com/area-finder/pune/kharadi): rent, price, commute minutes and the metro plans.
+- [Living in Hinjewadi, Pune](https://assetzpro.com/area-finder/pune/hinjewadi): rent, price, commute minutes and Metro Line 3 status.
+- [Pune vs Ahmedabad](https://assetzpro.com/area-finder/pune-vs-ahmedabad): rent, price, commute and buy-or-rent maths side by side.
 
 ## Guides
 - [Commercial Property in Amanora and Magarpatta Guide](https://assetzpro.com/blog/commercial-property-amanora-magarpatta-guide): leasing, buying and selling offices and shops, and what to check.

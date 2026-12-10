@@ -16,6 +16,9 @@ export default function Page() {
       related={[
         { href: "/area-finder", title: "Area finder", note: "Rank areas against your own workplace, budget and lifestyle." },
         { href: "/real-estate/pune", title: "Property in Pune", note: "Flats for rent, lease, buy and sell, with MahaRERA checks." },
+        { href: "/area-finder/pune/kharadi", title: "Living in Kharadi", note: "Rent, price, commute and the metro plans for Kharadi." },
+        { href: "/area-finder/pune/hinjewadi", title: "Living in Hinjewadi", note: "Rent, price, commute and the Metro Line 3 status." },
+        { href: "/area-finder/pune-vs-ahmedabad", title: "Pune vs Ahmedabad", note: "Rent, price and commute side by side." },
         { href: "/blog/leave-and-license-agreement-pune-explained", title: "Rent agreement in Pune", note: "Leave and license, stamp duty and registration." },
       ]}
     />

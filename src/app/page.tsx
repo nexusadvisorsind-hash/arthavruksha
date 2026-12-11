@@ -87,9 +87,12 @@ export default function Home() {
                 </a>
               </Button>
               <Button asChild variant="outline" size="lg" className="border-white/70 text-white hover:bg-white hover:text-primary">
-                <a href="#services">See all services</a>
+                <Link href="/area-finder">Find your area</Link>
               </Button>
             </div>
+            <p className="font-body text-sm text-primary-foreground/80 mb-6">
+              Free three-minute Area Finder for Pune and Ahmedabad. <a href="#services" className="font-semibold underline underline-offset-2 hover:text-accent">See all services</a>
+            </p>
             <ul className="flex flex-wrap gap-2 mb-6" aria-label="Registrations">
               {["AMFI ARN 106715", "MahaRERA", "GujRERA", "IRDAI agent"].map((b) => (
                 <li key={b} className="rounded-full border border-white/25 px-3 py-1 font-body text-xs text-primary-foreground/85">{b}</li>
@@ -114,6 +117,29 @@ export default function Home() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="py-12 md:py-16 bg-background" aria-labelledby="home-area-finder">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl bg-primary text-primary-foreground p-8 md:p-12 grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-center">
+            <div>
+              <p className="font-body text-sm font-semibold text-accent mb-3">Free tool for Pune and Ahmedabad</p>
+              <h2 id="home-area-finder" className="font-heading font-bold text-3xl md:text-4xl leading-tight mb-4">Where should you live? Start with your workplace.</h2>
+              <p className="font-body text-lg text-primary-foreground/85 leading-relaxed measure mb-6">
+                Answer about nine questions in three minutes. The Area Finder ranks 52 areas by your workplace, rent budget and commute, and shows 2BHK rent, price per sq ft and road minutes for each. Nothing is stored.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Button asChild size="lg" variant="gold"><Link href="/area-finder">Find your area <ArrowRight className="ml-2 h-5 w-5" /></Link></Button>
+                <Button asChild size="lg" variant="outline" className="border-white/70 text-white hover:bg-white hover:text-primary"><Link href="/area-finder/pune">Browse Pune areas</Link></Button>
+              </div>
+            </div>
+            <ul className="grid grid-cols-3 lg:grid-cols-1 gap-4 font-body">
+              <li className="rounded-2xl border border-white/15 bg-white/5 p-4"><span className="block font-heading text-3xl font-bold text-accent">52</span><span className="text-sm text-primary-foreground/85">areas in Pune and Ahmedabad</span></li>
+              <li className="rounded-2xl border border-white/15 bg-white/5 p-4"><span className="block font-heading text-3xl font-bold text-accent">3 min</span><span className="text-sm text-primary-foreground/85">to answer, nothing saved</span></li>
+              <li className="rounded-2xl border border-white/15 bg-white/5 p-4"><span className="block font-heading text-3xl font-bold text-accent">10</span><span className="text-sm text-primary-foreground/85">workplace areas with road minutes</span></li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section id="services" className="py-16 md:py-20 bg-surface">

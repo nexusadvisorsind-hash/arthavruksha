@@ -45,7 +45,7 @@ export function SiteHeader() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`font-body text-sm font-medium whitespace-nowrap text-foreground hover:text-secondary transition-colors${l.href === "/" ? " md:hidden" : ""}`}
+                className={`font-body text-sm font-medium whitespace-nowrap text-foreground hover:text-secondary transition-colors${l.href === "/" ? " md:hidden" : ""}${l.href === "/area-finder" ? " rounded-full bg-accent/20 px-3 py-1.5 font-semibold text-primary" : ""}`}
               >
                 {l.label}
               </Link>
@@ -83,7 +83,7 @@ export function SiteHeader() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="font-body text-sm font-medium text-foreground hover:text-secondary hover:bg-surface rounded-md px-3 py-2.5 transition-colors"
+                className={`font-body text-sm font-medium text-foreground hover:text-secondary hover:bg-surface rounded-md px-3 py-2.5 transition-colors${l.href === "/area-finder" ? " bg-accent/20 font-semibold" : ""}`}
               >
                 {l.label}
               </Link>

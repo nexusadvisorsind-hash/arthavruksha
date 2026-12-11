@@ -158,6 +158,9 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <p className="mt-6 font-body text-primary-foreground/85 leading-relaxed measure">
+              Not sure which area? <Link href="/area-finder" className="font-semibold text-accent underline underline-offset-2">Use the Area Finder</Link> to rank areas by your workplace, rent budget and commute.
+            </p>
           </div>
           <RequirementBar
             heading="Share what you need"

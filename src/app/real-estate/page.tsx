@@ -29,6 +29,7 @@ import { Reveal } from "@/components/reveal";
 import { InPageNav } from "@/components/in-page-nav";
 import { ReraStepper } from "@/components/rera-stepper";
 import { RequirementBar } from "@/components/requirement-bar";
+import { AreaFinderPromo } from "@/components/area-finder-promo";
 import { PLACES, PLACE_ORDER } from "@/lib/re-locations";
 import { MapPin } from "lucide-react";
 import { ScrollTimeline } from "@/components/scroll-timeline";
@@ -175,7 +176,10 @@ export default function RealEstate() {
             <p className="font-body text-lg text-primary-foreground/85 leading-relaxed measure mb-8">
               Residential, commercial, industrial and agricultural property in Pune, Ahmedabad, GIFT City and Dholera. Every listing is checked for RERA status and paperwork before it reaches you.
             </p>
-            <RequirementBar areas={["Amanora", "Magarpatta", "Kharadi", "Koregaon Park", "Kalyani Nagar", "Viman Nagar", "Mundhwa", "Other area in Pune", "SG Highway", "Bopal", "Prahlad Nagar", "Other area in Ahmedabad", "GIFT City", "Dholera"]} defaultArea="Kharadi" />
+            <div className="lg:grid lg:grid-cols-[minmax(0,42rem)_minmax(0,1fr)] lg:gap-6 lg:items-start space-y-6 lg:space-y-0">
+  <RequirementBar areas={["Amanora", "Magarpatta", "Kharadi", "Koregaon Park", "Kalyani Nagar", "Viman Nagar", "Mundhwa", "Other area in Pune", "SG Highway", "Bopal", "Prahlad Nagar", "Other area in Ahmedabad", "GIFT City", "Dholera"]} defaultArea="Kharadi" />
+              <AreaFinderPromo />
+            </div>
           </Reveal>
         </div>
       </section>

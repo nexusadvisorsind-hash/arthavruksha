@@ -9,6 +9,7 @@ import { FaqSection } from "@/components/seo/faq-section";
 import { OfficialSources } from "@/components/seo/official-sources";
 import { TopicGuides } from "@/components/seo/topic-guides";
 import { RequirementBar } from "@/components/requirement-bar";
+import { AreaFinderPromo } from "@/components/area-finder-promo";
 import { Button } from "@/components/ui/button";
 import { PLACES, PLACE_ORDER, type PlaceSlug } from "@/lib/re-locations";
 import { PUNE_AREA_BY_NAME } from "@/lib/pune-areas";
@@ -71,7 +72,10 @@ export default async function PlacePage({ params }: { params: Promise<Params> })
           </nav>
           <h1 className="font-heading font-bold text-4xl md:text-6xl leading-[1.08] mb-5 max-w-4xl">{p.h1}</h1>
           <p className="font-body text-lg text-primary-foreground/85 leading-relaxed measure mb-8">{p.lead}</p>
-          <RequirementBar areas={p.barAreas} />
+          <div className={p.slug === "dholera" ? "" : "lg:grid lg:grid-cols-[minmax(0,42rem)_minmax(0,1fr)] lg:gap-6 lg:items-start space-y-6 lg:space-y-0"}>
+            <RequirementBar areas={p.barAreas} />
+            {p.slug !== "dholera" && <AreaFinderPromo city={p.slug === "pune" ? "Pune" : "Ahmedabad"} />}
+          </div>
           <p className="font-body text-sm text-primary-foreground/80 mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="inline-flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-accent" /> Registered agents, numbers shown in the footer</span>
             <a href={`tel:${PHONE_TEL}`} className="inline-flex min-h-11 items-center hover:text-accent">Call {PHONE_DISPLAY}</a>

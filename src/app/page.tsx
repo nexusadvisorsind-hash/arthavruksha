@@ -271,7 +271,7 @@ export default function Home() {
       </section>
 
       <section className="py-12 bg-surface border-t border-border">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <h2 className="font-heading font-semibold text-xl text-primary mb-2"><Link href="/pune" className="hover:text-secondary">Pune</Link></h2>
             <p className="font-body text-sm text-foreground-muted leading-relaxed">Meetings by appointment at Amanora Park Town, Hadapsar. Property, mutual funds, insurance and loans enquiries from Pune and Pimpri-Chinchwad.</p>
@@ -279,6 +279,10 @@ export default function Home() {
           <div>
             <h2 className="font-heading font-semibold text-xl text-primary mb-2"><Link href="/ahmedabad" className="hover:text-secondary">Ahmedabad</Link></h2>
             <p className="font-body text-sm text-foreground-muted leading-relaxed">Meetings by appointment on CG Road. Gujarat property, mutual funds, insurance and loans enquiries from Ahmedabad and Gandhinagar.</p>
+          </div>
+          <div>
+            <h2 className="font-heading font-semibold text-xl text-primary mb-2"><Link href="/area-finder" className="hover:text-secondary">Where should you live in Pune or Ahmedabad?</Link></h2>
+            <p className="font-body text-sm text-foreground-muted leading-relaxed">A free three-minute quiz that ranks areas by your workplace, rent budget and commute.</p>
           </div>
           <div>
             <h2 className="font-heading font-semibold text-xl text-primary mb-2"><Link href="/calculators" className="hover:text-secondary">Which free calculators can help you plan?</Link></h2>

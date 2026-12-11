@@ -36,6 +36,7 @@ export function SiteFooter() {
               <li><Link href="/insurance" className="hover:text-accent inline-block py-2">Insurance Solutions</Link></li>
               <li><Link href="/loans" className="hover:text-accent inline-block py-2">Loans &amp; Capital</Link></li>
               <li><Link href="/calculators" className="hover:text-accent inline-block py-2">Calculators</Link></li>
+              <li><Link href="/area-finder" className="hover:text-accent inline-block py-2">Area Finder</Link></li>
             </ul>
             <div className="font-heading font-semibold mt-6 mb-3">Cities</div>
             <ul className="space-y-0 font-body text-sm text-primary-foreground/75">

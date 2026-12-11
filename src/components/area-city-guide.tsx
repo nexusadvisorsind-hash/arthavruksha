@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { OfficialSources } from "@/components/seo/official-sources";
 import { type City, HOME_SQFT, AREAS, HUBS } from "@/lib/lifemove/data";
-import { cityFacts, zonesOf, rentRange, inr, rs } from "@/lib/lifemove/city-facts";
+import { cityFacts, zonesOf, rentRange, inr, rs, priceToRent } from "@/lib/lifemove/city-facts";
 import { breadcrumbLd, webPageLd, formatDate, PAGE_DATES } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ShortAnswer } from "@/components/seo/short-answer";
@@ -97,6 +97,7 @@ export function AreaCityGuide({ city, path, intro, related }: { city: City; path
                       <th scope="col" className="px-3 py-3 font-semibold">2BHK rent</th>
                       <th scope="col" className="px-3 py-3 font-semibold">₹ per sq ft</th>
                       {f.hubs.map((h) => <th key={h} scope="col" className="px-3 py-3 font-semibold">{h}</th>)}
+                      <th scope="col" className="px-3 py-3 font-semibold">Price ÷ yearly rent</th>
                       <th scope="col" className="px-3 py-3 font-semibold">Rent data</th>
                     </tr>
                   </thead>
@@ -109,6 +110,7 @@ export function AreaCityGuide({ city, path, intro, related }: { city: City; path
                         <td className="px-3 py-3 whitespace-nowrap">{rentRange(a)}</td>
                         <td className="px-3 py-3 whitespace-nowrap">{inr(a.psfLow)}–{inr(a.psfHigh)}</td>
                         {a.commute.map((m, i) => <td key={i} className="px-3 py-3">{m} min</td>)}
+                        <td className="px-3 py-3 whitespace-nowrap">{priceToRent(a, city).toFixed(0)} years</td>
                         <td className="px-3 py-3">{a.rentConfidence === "High" ? "Solid" : a.rentConfidence === "Medium" ? "Fair" : "Thin"}</td>
                       </tr>
                     ))}
@@ -169,7 +171,7 @@ export function AreaCityGuide({ city, path, intro, related }: { city: City; path
             <p className="font-body text-foreground-muted leading-relaxed measure mb-4">The free area finder takes your workplace, rent budget, commute limit and lifestyle, then shows three areas with the reason for each, in about three minutes. Nothing you enter is stored.</p>
             <Link href="/area-finder" className="inline-flex min-h-12 items-center rounded-lg bg-primary px-6 font-body font-semibold text-primary-foreground hover:bg-primary/90">Open the area finder</Link>
           </div>
-          <p className="font-body text-xs text-foreground-muted mt-6 measure">For education only: indicative figures from public sources, not advice, an offer or a valuation. Check details yourself before you rent or buy. Commute times are Google Maps typical-traffic midpoints and vary by route and hour. Last checked {f.asOf}.</p>
+          <p className="font-body text-xs text-foreground-muted mt-6 measure">For education only: indicative figures from public sources, not advice, an offer or a valuation. Check details yourself before you rent or buy. Commute times are Google Maps typical-traffic midpoints and vary by route and hour. "Price ÷ yearly rent" is the middle asking price of a {HOME_SQFT[city].toLocaleString("en-IN")} sq ft home divided by a year of middle rent: the higher the number, the longer rent takes to add up to the price. Last checked {f.asOf}.</p>
         </div>
       </section>
 

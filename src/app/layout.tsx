@@ -21,6 +21,11 @@ const siteUrl = "https://assetzpro.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   ...(GOOGLE_SITE_VERIFICATION || BING_SITE_VERIFICATION
     ? {
         verification: {

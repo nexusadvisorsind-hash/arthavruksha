@@ -2,6 +2,9 @@ import { AREAS, HUBS, HOME_SQFT, DATA_AS_OF, type AreaRow, type City } from "./d
 import { emiFor, LOAN_ASSUMPTIONS } from "./score";
 
 const mid = (a: number, b: number) => (a + b) / 2;
+
+/** Asking price of the typical home divided by a year's middle rent: how many years of rent equal the price. */
+export const priceToRent = (a: AreaRow, city: City) => (mid(a.psfLow, a.psfHigh) * HOME_SQFT[city]) / (12 * mid(a.rentLow, a.rentHigh));
 export const inr = (n: number) => new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(Math.round(n));
 export const rs = (n: number) => `₹${inr(n)}`;
 export const rentRange = (a: AreaRow) => `${rs(a.rentLow)}–${rs(a.rentHigh)}`;

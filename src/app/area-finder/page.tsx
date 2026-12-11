@@ -69,6 +69,9 @@ export default function AreaFinder() {
           <p className="font-body text-foreground-muted leading-relaxed measure mb-4">
             See every area with its 2BHK rent, price per sq ft, traffic and commute minutes before you start: <Link href="/area-finder/pune" className="font-semibold text-primary underline">areas to live in Pune</Link> and <Link href="/area-finder/ahmedabad" className="font-semibold text-primary underline">areas to live in Ahmedabad</Link>.
           </p>
+          <p className="font-body text-foreground-muted leading-relaxed measure">
+            Or read an area in depth: <Link href="/area-finder/pune/kharadi" className="font-semibold text-primary underline">Kharadi</Link>, <Link href="/area-finder/pune/hinjewadi" className="font-semibold text-primary underline">Hinjewadi</Link>, or <Link href="/area-finder/pune-vs-ahmedabad" className="font-semibold text-primary underline">Pune vs Ahmedabad</Link>.
+          </p>
         </div>
       </section>
       <FaqSection faqs={faqs} />

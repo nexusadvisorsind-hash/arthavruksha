@@ -2,7 +2,7 @@ import Link from "next/link";
 import { OfficialSources } from "@/components/seo/official-sources";
 import { AREAS, HUBS, HOME_SQFT, DATA_AS_OF, type AreaRow, type City } from "@/lib/lifemove/data";
 import { emiFor, LOAN_ASSUMPTIONS } from "@/lib/lifemove/score";
-import { inr, rs, rentRange } from "@/lib/lifemove/city-facts";
+import { inr, rs, rentRange, priceToRent } from "@/lib/lifemove/city-facts";
 import { breadcrumbLd, webPageLd, formatDate, PAGE_DATES } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ShortAnswer } from "@/components/seo/short-answer";
@@ -64,7 +64,7 @@ export function AreaDeepGuide(props: {
     }] : []),
     {
       q: `Is it cheaper to rent or buy in ${area}?`,
-      a: `On the area finder's assumptions (a ${HOME_SQFT[city].toLocaleString("en-IN")} sq ft home at the middle of the asking price range, 20% down, a ${LOAN_ASSUMPTIONS.rate}% loan over ${LOAN_ASSUMPTIONS.years} years), the monthly EMI is roughly ${rs(Math.round(emi / 500) * 500)}, about ${ratio.toFixed(1)} times the middle rent of ${rs(Math.round(rentMid / 500) * 500)}. The EMI does not include the down payment, registration costs or maintenance. This is an illustration, not advice.`,
+      a: `On the area finder's assumptions (a ${HOME_SQFT[city].toLocaleString("en-IN")} sq ft home at the middle of the asking price range, 20% down, a ${LOAN_ASSUMPTIONS.rate}% loan over ${LOAN_ASSUMPTIONS.years} years), the monthly EMI is roughly ${rs(Math.round(emi / 500) * 500)}, about ${ratio.toFixed(1)} times the middle rent of ${rs(Math.round(rentMid / 500) * 500)}. The asking price of that home equals about ${priceToRent(row, city).toFixed(0)} years of middle rent. The EMI does not include the down payment, registration costs or maintenance. This is an illustration, not advice.`,
     },
     ...(nearby.length ? [{
       q: `What cheaper areas are close to ${hubs[hubIndex]}?`,
@@ -92,7 +92,7 @@ export function AreaDeepGuide(props: {
               ["2BHK rent a month", rentRange(row)],
               ["Asking price per sq ft", `₹${inr(row.psfLow)}–₹${inr(row.psfHigh)}`],
               ["Traffic", row.traffic],
-              ["Feel", row.lifestyle],
+              ["Years of rent to equal the price", `${priceToRent(row, city).toFixed(0)} years`],
             ].map(([k, v]) => (
               <div key={k} className="rounded-2xl border border-border bg-white p-5">
                 <dt className="font-body text-sm text-foreground-muted">{k}</dt>

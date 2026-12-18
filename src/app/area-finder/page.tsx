@@ -37,7 +37,7 @@ const appLd = {
   inLanguage: "en-IN",
   isAccessibleForFree: true,
   offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-  provider: { "@type": "Organization", name: "Assetzpro Services", url: SITE_URL },
+  provider: { "@id": `${SITE_URL}/#organization` },
   areaServed: [{ "@type": "City", name: "Pune" }, { "@type": "City", name: "Ahmedabad" }],
 };
 

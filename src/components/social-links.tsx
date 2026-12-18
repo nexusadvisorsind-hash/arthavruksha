@@ -1,4 +1,4 @@
-import { GOOGLE_PROFILE_URL, GOOGLE_REVIEW_URL, INSTAGRAM_URL, LINKEDIN_URL } from "@/lib/seo";
+import { GOOGLE_PROFILE_URL, GOOGLE_REVIEW_URL, INSTAGRAM_URL, LINKEDIN_URL, YOUTUBE_URL } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const ICON = "h-5 w-5";
@@ -23,6 +23,14 @@ function LinkedInIcon() {
   );
 }
 
+function YouTubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className={ICON} fill="currentColor" aria-hidden="true">
+      <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.7 15.1V8.9l5.8 3.1z" />
+    </svg>
+  );
+}
+
 function GoogleIcon() {
   return (
     <svg viewBox="0 0 24 24" className={ICON} fill="currentColor" aria-hidden="true">
@@ -34,6 +42,7 @@ function GoogleIcon() {
 const ITEMS = [
   { href: INSTAGRAM_URL, label: "Assetzpro on Instagram", text: "Instagram", Icon: InstagramIcon },
   { href: LINKEDIN_URL, label: "Assetzpro on LinkedIn", text: "LinkedIn", Icon: LinkedInIcon },
+  { href: YOUTUBE_URL, label: "Assetzpro on YouTube", text: "YouTube", Icon: YouTubeIcon },
   ...(GOOGLE_PROFILE_URL ? [{ href: GOOGLE_PROFILE_URL, label: "Assetzpro Services on Google Maps", text: "Google Maps", Icon: GoogleIcon }] : []),
   { href: GOOGLE_REVIEW_URL, label: "Write a Google review for Assetzpro", text: "Google reviews", Icon: GoogleIcon },
 ];

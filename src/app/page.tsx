@@ -72,13 +72,13 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 md:pt-20 md:pb-16 grid md:grid-cols-[1.05fr_0.95fr] gap-6 md:gap-10 items-center">
           <div>
             <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-[3.4rem] leading-[1.1] mb-6">
-              Build with confidence. Protect with care. Grow with clarity.
+              Property, mutual funds, insurance and loans in Pune and Ahmedabad
             </h1>
             <p className="font-body text-lg md:text-xl text-primary-foreground/90 leading-relaxed mb-2 max-w-xl text-balance">
-              Property, mutual funds, insurance and loans, in one place.
+              Build with confidence. Protect with care. Grow with clarity.
             </p>
             <p className="font-body text-lg md:text-xl text-primary-foreground/90 leading-relaxed mb-8 max-w-xl text-balance">
-              Serving families and businesses in Pune and Ahmedabad.
+              One team for families and businesses, with each service handled by an individually registered professional.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 mb-6">
               <Button asChild size="lg" variant="gold">

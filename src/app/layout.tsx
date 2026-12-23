@@ -21,6 +21,7 @@ const siteUrl = "https://assetzpro.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  other: { "content-language": "en-IN" },
   robots: {
     index: true,
     follow: true,
@@ -182,7 +183,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en-IN" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <JsonLd data={organizationJsonLd} />
         <JsonLd data={websiteJsonLd} />

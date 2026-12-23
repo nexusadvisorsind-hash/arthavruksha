@@ -111,9 +111,9 @@ export const PLACES: Record<PlaceSlug, Place> = {
     name: "Ahmedabad",
     state: "Gujarat",
     authority: "GujRERA",
-    seoTitle: "Flats for Rent, Lease, Buy & Sell in Ahmedabad",
+    seoTitle: "Real Estate Agent in Ahmedabad: Flats for Rent, Buy, Sell",
     description:
-      "Flats, shops and offices for rent, lease, buy and sell in Ahmedabad: SG Highway, Bopal, Shela, Prahlad Nagar, Thaltej, Gota, CG Road and more.",
+      "Real estate agent in Ahmedabad for flats, shops and offices to rent, buy and sell: SG Highway, Bopal, Shela, Prahlad Nagar, Thaltej, Gota and more.",
     h1: "Flats, shops and offices for rent, lease, buy and sell in Ahmedabad",
     lead:
       "Share the area, budget and type of property. You get matching options with RERA status and paperwork checked before you visit. Coverage includes the main residential and commercial areas of Ahmedabad, plus GIFT City in Gandhinagar and Dholera.",
